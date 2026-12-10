@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kk-stock-mcp"
+version = "0.1.0"
+description = "A-share limit-up review MCP: daily limit-up facts, consecutive-limit ladder, theme lifecycle, full per-stock limit-up history since 2021-10. A股涨停复盘MCP——涨停/连板天梯/题材周期/全史涨停档案。Free read-only."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["mcp", "a-share", "limit-up", "china-stock", "涨停", "连板", "复盘", "quant"]
+authors = [{ name = "KK Capital", email = "contact@keiicapital.cn" }]
+dependencies = ["mcp[cli]>=1.12,<2"]
+
+[project.urls]
+Homepage = "https://keiicapital.cn"
+Repository = "https://github.com/fod3/kk-stock-mcp"
+SSE-Endpoint = "https://keiicapital.cn/mcp/sse"
+
+[project.scripts]
+kk-stock-mcp = "kk_stock_mcp.server:main"
+
+[tool.setuptools.packages.find]
+include = ["kk_stock_mcp*"]
