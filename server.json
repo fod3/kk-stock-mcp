@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.fod3/kk-stock-mcp",
+  "description": "Free read-only MCP server for China A-share limit-up review data: daily limit-up facts, consecutive-limit ladder, theme lifecycle stages, and full per-stock limit-up history since 2021-10.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/fod3/kk-stock-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "sse",
+      "url": "https://keiicapital.cn/mcp/sse"
+    }
+  ]
+}
