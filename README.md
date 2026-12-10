@@ -1,5 +1,7 @@
 # kk-stock-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-fod3-kk-stock-mcp-fe1ffffa/badge.svg)](https://www.tensorblock.co/mcp/servers/github-fod3-kk-stock-mcp-fe1ffffa)
+
 **KK资本（keiicapital.cn）A股复盘数据平台的开放 MCP 数据层——免费、只读、标准协议、免安装免密钥。**
 **The open MCP data layer of KK Capital, a comprehensive China A-share review data platform — free, read-only, no auth.**
 
