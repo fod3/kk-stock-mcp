@@ -1,34 +1,41 @@
 # kk-stock-mcp
 
-**A-share (China) limit-up review data as a standard MCP server — free, read-only.**
-**A股涨停复盘数据的 MCP 服务——免费、只读、标准协议。**
+**KK资本（keiicapital.cn）A股复盘数据平台的开放 MCP 数据层——免费、只读、标准协议、免安装免密钥。**
+**The open MCP data layer of KK Capital, a comprehensive China A-share review data platform — free, read-only, no auth.**
 
-Hosted SSE endpoint（免安装直连）: `https://keiicapital.cn/mcp/sse`
+托管 SSE 端点（免安装直连）: `https://keiicapital.cn/mcp/sse`
 
-## What you get / 数据面
+## 平台定位 / Platform
 
-| Tool | What it returns | 说明 |
+KK资本是覆盖 **涨停复盘、连板梯队、题材生命周期、龙虎榜席位、相对强度 RPS、估值双低、科技热度雷达** 的全面 A 股复盘数据平台（[keiicapital.cn](https://keiicapital.cn)，1200+ 个交易日归档、5000+ 只个股档案免登录可回看）。本 MCP 服务是它的开放数据层——**首发涨停复盘系工具矩阵，后续持续开放更多数据面**。
+
+KK Capital is a comprehensive A-share review platform (limit-up review, ladder, theme lifecycle, dragon-tiger list, RPS, valuation, tech radar). This MCP server is its open data layer — the limit-up toolset ships first, more surfaces follow.
+
+## 数据面 / What you get
+
+| 工具 Tool | 返回什么 | What it returns |
 |---|---|---|
-| `list_trade_dates` | Recent trading dates with archives (use first) | 有复盘归档的交易日清单，导航件 |
-| `get_daily_review` | Limit-up count, broken count, seal rate, lianban count, max board for one day | 单日涨停复盘：涨停/炸板/封板率/连板/最高板 |
-| `get_limit_ladder` | Consecutive limit-up stocks grouped by board height (2板+) with reasons | 连板天梯：按板位分层，含涨停原因 |
-| `get_stock_limit_history` | **Full limit-up history of one stock since 2021-10** — every limit-up day, streak count, reason | **单票全史涨停档案**——每次涨停/连板与原因，本服务最深独家数据面 |
-| `list_theme_lifecycle` | Market themes with lifecycle stage (emerging/accelerating/divided/topping/fading), counts, leaders | 题材生命周期：萌发/主升/分歧/见顶/退潮+龙头 |
+| `list_trade_dates` | 有复盘归档的交易日清单（导航件，先用它选日期） | Recent trading dates with archives (use first) |
+| `get_daily_review` | 单日涨停复盘：涨停/炸板/封板率/连板/最高板 | Limit-up count, broken count, seal rate, lianban count, max board for one day |
+| `get_limit_ladder` | 连板天梯：按板位分层（2板+），含涨停原因 | Consecutive limit-up stocks grouped by board height with reasons |
+| `get_stock_limit_history` | **单票全史涨停档案**（2021-10 以来每次涨停/连板与原因）——本服务最深独家数据面 | **Full limit-up history of one stock since 2021-10** — every limit-up day, streak count, reason |
+| `list_theme_lifecycle` | 题材生命周期：萌发/主升/分歧/见顶/退潮+龙头 | Market themes with lifecycle stage, counts, leaders |
 
+覆盖：2021年10月以来全部交易日，收盘后定版（约北京时间15:30）。
 Coverage: every trading day since **2021-10**, finalized after market close.
-覆盖：2021年10月以来全部交易日，收盘定版。
 
-## Quickstart / 接入
+## 接入 / Quickstart
 
-### Option 1 — remote SSE (no install / 免安装)
+### 方式一 — 远程 SSE（免安装 / no install）
 
+任何支持远程 SSE 的 MCP 客户端，直接填地址：
 Any MCP client that supports remote SSE servers:
 
 ```
 https://keiicapital.cn/mcp/sse
 ```
 
-### Option 2 — stdio via uvx / 本地桥
+### 方式二 — stdio 本地桥（uvx）
 
 ```json
 {
@@ -41,29 +48,28 @@ https://keiicapital.cn/mcp/sse
 }
 ```
 
-Works in Claude Desktop, Cursor, and any MCP host with stdio servers.
 适用于 Claude Desktop / Cursor 及一切支持 stdio 的 MCP 宿主。
+Works in Claude Desktop, Cursor, and any MCP host with stdio servers.
 
-### Option 3 — pip
+### 方式三 — pip
 
 ```bash
 pip install git+https://github.com/fod3/kk-stock-mcp
-kk-stock-mcp   # runs stdio server
+kk-stock-mcp   # 运行 stdio 服务 / runs stdio server
 ```
 
-## Example questions to ask your AI / 可以问什么
+## 可以问你的 AI 什么 / Example questions
 
-- "What was the limit-up seal rate yesterday in A-shares?" / 昨天A股封板率多少
-- "Show me the consecutive limit-up ladder for 2026-12-09" / 给我2026-12-09的连板天梯
-- "List every limit-up of stock 000536 in the past 120 trading days" / 000536近120个交易日的全部涨停记录
-- "Which market themes are in the accelerating stage right now?" / 现在哪些题材在主升阶段
+- 昨天A股封板率多少？/ What was the limit-up seal rate yesterday in A-shares?
+- 给我2026-12-09的连板天梯 / Show me the consecutive limit-up ladder for 2026-12-09
+- 000536近120个交易日的全部涨停记录 / List every limit-up of stock 000536 in the past 120 days
+- 现在哪些题材在主升阶段？/ Which market themes are in the accelerating stage right now?
+- 最高板是几板、是谁？/ What is the highest board height today and which stock holds it?
 
-## Compliance / 合规
+## 合规 / Compliance
 
-Facts only — this service publishes market data facts (counts, dates, streaks)
-with zero commentary and zero recommendations.
-只发布数据事实，零评论零建议。**数据仅供研究参考，不构成投资建议。
-Data for research only, not investment advice.**
+只发布数据事实，零评论零建议。**数据仅供研究参考，不构成投资建议。**
+Facts only — counts, dates, streaks, zero commentary. **Data for research only, not investment advice.**
 
 ## License
 
