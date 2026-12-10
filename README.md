@@ -10,10 +10,10 @@ Hosted SSE endpoint（免安装直连）: `https://keiicapital.cn/mcp/sse`
 | Tool | What it returns | 说明 |
 |---|---|---|
 | `list_trade_dates` | Recent trading dates with archives (use first) | 有复盘归档的交易日清单，导航件 |
-| `daily_review` | Limit-up count, broken count, seal rate, lianban count, max board for one day | 单日涨停复盘：涨停/炸板/封板率/连板/最高板 |
-| `ladder` | Consecutive limit-up stocks grouped by board height (2板+) with reasons | 连板天梯：按板位分层，含涨停原因 |
-| `stock_limit_history` | **Full limit-up history of one stock since 2021-10** — every limit-up day, streak count, reason | **单票全史涨停档案**——每次涨停/连板与原因，本服务最深独家数据面 |
-| `theme_lifecycle` | Market themes with lifecycle stage (emerging/accelerating/divided/topping/fading), counts, leaders | 题材生命周期：萌发/主升/分歧/见顶/退潮+龙头 |
+| `get_daily_review` | Limit-up count, broken count, seal rate, lianban count, max board for one day | 单日涨停复盘：涨停/炸板/封板率/连板/最高板 |
+| `get_limit_ladder` | Consecutive limit-up stocks grouped by board height (2板+) with reasons | 连板天梯：按板位分层，含涨停原因 |
+| `get_stock_limit_history` | **Full limit-up history of one stock since 2021-10** — every limit-up day, streak count, reason | **单票全史涨停档案**——每次涨停/连板与原因，本服务最深独家数据面 |
+| `list_theme_lifecycle` | Market themes with lifecycle stage (emerging/accelerating/divided/topping/fading), counts, leaders | 题材生命周期：萌发/主升/分歧/见顶/退潮+龙头 |
 
 Coverage: every trading day since **2021-10**, finalized after market close.
 覆盖：2021年10月以来全部交易日，收盘定版。
