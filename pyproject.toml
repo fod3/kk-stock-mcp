@@ -5,16 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "kk-stock-mcp"
 version = "0.2.0"
-description = "A-share limit-up review MCP: market KPI, ladder, promotion rates, theme clusters/lifecycle, full per-stock limit-up history since 2021-10. A股涨停复盘MCP。Free read-only."
+description = "A股涨停复盘MCP：连板天梯/涨停梯队/晋级率/题材生命周期/单票涨停历史；free read-only streamable-http."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
-keywords = ["mcp", "a-share", "limit-up", "china-stock", "涨停", "连板", "复盘", "quant"]
+keywords = ["mcp", "model-context-protocol", "a-share", "limit-up", "china-stock", "涨停复盘", "连板天梯", "晋级率", "题材生命周期", "quant"]
 authors = [{ name = "KK Capital" }]
 dependencies = ["mcp[cli]>=1.30,<2"]
 
 [project.urls]
-Homepage = "https://keiicapital.cn"
+Homepage = "https://keiicapital.cn/mcp-server"
+Documentation = "https://keiicapital.cn/mcp-server"
 Repository = "https://github.com/fod3/kk-stock-mcp"
 Remote-Endpoint = "https://keiicapital.cn/mcp"
 

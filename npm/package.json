@@ -1,0 +1,39 @@
+{
+  "name": "kk-stock-mcp",
+  "version": "0.2.0",
+  "description": "A股涨停复盘 MCP stdio bridge：连板天梯、涨停梯队、晋级率、题材生命周期、单票涨停历史。Free read-only bridge to KK Capital A-share limit-up review MCP.",
+  "type": "module",
+  "bin": {
+    "kk-stock-mcp": "./bin/kk-stock-mcp.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "a-share",
+    "china-stock",
+    "limit-up",
+    "涨停复盘",
+    "连板天梯",
+    "晋级率",
+    "题材生命周期"
+  ],
+  "homepage": "https://keiicapital.cn/mcp-server",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fod3/kk-stock-mcp.git",
+    "directory": "npm"
+  },
+  "bugs": "https://github.com/fod3/kk-stock-mcp/issues",
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test:e2e": "node test/e2e.mjs"
+  }
+}

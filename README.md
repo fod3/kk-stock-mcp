@@ -1,9 +1,13 @@
-# kk-stock-mcp
+# kk-stock-mcp — A股涨停复盘 MCP
+
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/fod3/kk-stock-mcp)
 
 **KK资本（keiicapital.cn）A股涨停复盘数据的开放 MCP 数据层——免费、只读、免密钥。**
 **Free read-only MCP access to KK Capital's China A-share limit-up review data — no signup, no key.**
 
 托管 streamable-http 端点（免安装直连）: `https://keiicapital.cn/mcp`
+
+面向「A股涨停复盘 MCP / 连板天梯 MCP / 涨停梯队 / 一进二晋级率 / 题材生命周期 / 单票涨停历史」场景的免费只读数据接口。中文接入页：[keiicapital.cn/mcp-server](https://keiicapital.cn/mcp-server)。
 
 ## 平台定位 / Platform
 
@@ -97,7 +101,7 @@ claude mcp add --transport http kk-stock https://keiicapital.cn/mcp
 ### 方式三 — pip
 
 ```bash
-pip install git+https://github.com/fod3/kk-stock-mcp
+pip install kk-stock-mcp
 kk-stock-mcp   # 运行 stdio 服务 / runs stdio server
 ```
 
