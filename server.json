@@ -1,16 +1,26 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.fod3/kk-stock-mcp",
-  "description": "KK资本A股复盘数据平台MCP：涨停复盘/连板天梯/题材周期/单票全史涨停档案，覆盖2021-10至今。China A-share review facts, free, no auth.",
+  "title": "KK资本 A股涨停复盘",
+  "description": "A-share limit-up review facts: ladder, promotion rates, themes, stock history since 2021-10",
   "version": "0.2.0",
+  "websiteUrl": "https://keiicapital.cn",
   "repository": {
     "url": "https://github.com/fod3/kk-stock-mcp",
-    "source": "github"
+    "source": "github",
+    "id": "1490800604"
   },
+  "icons": [
+    {
+      "src": "https://keiicapital.cn/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    }
+  ],
   "remotes": [
     {
-      "type": "sse",
-      "url": "https://keiicapital.cn/mcp/sse"
+      "type": "streamable-http",
+      "url": "https://keiicapital.cn/mcp"
     }
   ]
 }

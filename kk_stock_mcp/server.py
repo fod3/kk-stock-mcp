@@ -1,7 +1,8 @@
 """kk-stock-mcp — stdio bridge for the KK Capital A-share review MCP service.
 
-Exposes the five read-only tools locally over stdio and forwards calls to the
-hosted endpoint https://keiicapital.cn/mcp/sse. Facts only, not investment advice.
+Exposes the seven read-only tools locally over stdio and forwards calls to the
+hosted streamable-http endpoint https://keiicapital.cn/mcp. Facts only, not
+investment advice.
 """
 from __future__ import annotations
 
@@ -10,10 +11,14 @@ import json
 from typing import Any
 
 from mcp import ClientSession
-from mcp.client.sse import sse_client
 from mcp.server.fastmcp import FastMCP
 
-REMOTE_SSE = "https://keiicapital.cn/mcp/sse"
+try:  # Current Python SDK spelling
+    from mcp.client.streamable_http import streamable_http_client
+except ImportError:  # Older SDK spelling kept for compatibility
+    from mcp.client.streamable_http import streamablehttp_client as streamable_http_client
+
+REMOTE_URL = "https://keiicapital.cn/mcp"
 
 mcp = FastMCP(
     "kk-stock-mcp",
@@ -30,7 +35,8 @@ async def _call(tool: str, args: dict[str, Any]) -> dict[str, Any]:
     try:
 
         async def _run() -> dict[str, Any]:
-            async with sse_client(REMOTE_SSE) as (read, write):
+            async with streamable_http_client(REMOTE_URL) as streams:
+                read, write = streams[0], streams[1]
                 async with ClientSession(read, write) as session:
                     await session.initialize()
                     result = await session.call_tool(tool, args)
@@ -52,66 +58,82 @@ async def _call(tool: str, args: dict[str, Any]) -> dict[str, Any]:
 @mcp.tool(
     name="list_trade_dates",
     description=(
-        "List recent A-share trading dates that have limit-up review archives. "
-        "Use this first to pick a valid date for daily_review or ladder. "
-        "列出有复盘归档的A股交易日（倒序），是调用其他工具前的导航件。"
+        "List recent A-share trading dates that have finalized limit-up review archives. "
+        "Use this first before date-scoped tools. 列出有复盘归档的A股交易日（倒序）。"
         "数据仅供研究参考，不构成投资建议。"
     ),
 )
-def list_trade_dates(limit: int = 30) -> dict[str, Any]:
-    return asyncio.run(_call("list_trade_dates", {"limit": limit}))
+async def list_trade_dates(limit: int = 30) -> dict[str, Any]:
+    return await _call("list_trade_dates", {"limit": limit})
 
 
 @mcp.tool(
-    name="daily_review",
+    name="get_market_overview",
     description=(
-        "A-share daily limit-up review facts for one trading day: limit-up count, "
-        "broken-limit count, seal rate, consecutive-limit (lianban) count, max board height. "
-        "A股单日涨停复盘事实：涨停家数/炸板家数/封板率/连板家数/最高板位。"
-        "覆盖自2021-10全部交易日。数据仅供研究参考，不构成投资建议。"
+        "Market-level A-share limit-up review facts for one trading day: limit-up count, "
+        "broken-limit count, seal rate, consecutive-limit count, max board height. "
+        "A股单日市场级涨停复盘事实。数据仅供研究参考，不构成投资建议。"
     ),
 )
-def daily_review(date: str = "") -> dict[str, Any]:
-    return asyncio.run(_call("daily_review", {"date": date}))
+async def get_market_overview(date: str = "") -> dict[str, Any]:
+    return await _call("get_market_overview", {"date": date})
 
 
 @mcp.tool(
-    name="ladder",
+    name="get_limit_ladder",
     description=(
         "Consecutive limit-up ladder for one trading day: stocks grouped by board height "
-        "(2nd consecutive limit-up and above), with names and limit reasons. "
-        "A股连板天梯：按板位分层的连板股票清单（2板及以上），含涨停原因。"
-        "数据仅供研究参考，不构成投资建议。"
+        "with code/name/streak/reason. A股连板天梯。数据仅供研究参考，不构成投资建议。"
     ),
 )
-def ladder(date: str = "", max_names_per_tier: int = 8) -> dict[str, Any]:
-    return asyncio.run(_call("ladder", {"date": date, "max_names_per_tier": max_names_per_tier}))
+async def get_limit_ladder(date: str = "", max_names_per_tier: int = 8) -> dict[str, Any]:
+    return await _call("get_limit_ladder", {"date": date, "max_names_per_tier": max_names_per_tier})
 
 
 @mcp.tool(
-    name="stock_limit_history",
+    name="get_promotion_rate",
     description=(
-        "Full limit-up history archive for a single A-share stock by 6-digit code: "
-        "every limit-up day with consecutive-streak count and reason, covering 2021-10 to present. "
-        "单票全史涨停档案：按6位代码查一只A股自2021-10以来的每次涨停/连板记录与原因——"
-        "这是本服务覆盖最深的独家数据面。数据仅供研究参考，不构成投资建议。"
+        "Historical promotion-rate statistics for A-share consecutive limit-up stocks: "
+        "the ratio of N-board stocks reaching N+1 on the next trading session, with sample counts. "
+        "A股连板晋级率统计。数据仅供研究参考，不构成投资建议。"
     ),
 )
-def stock_limit_history(code: str, days: int = 120) -> dict[str, Any]:
-    return asyncio.run(_call("stock_limit_history", {"code": code, "days": days}))
+async def get_promotion_rate(board_level: int = 1, lookback_days: int = 60) -> dict[str, Any]:
+    return await _call("get_promotion_rate", {"board_level": board_level, "lookback_days": lookback_days})
 
 
 @mcp.tool(
-    name="theme_lifecycle",
+    name="get_theme_clusters",
     description=(
-        "A-share theme lifecycle stages: for each active market theme, its stage "
-        "(emerging/accelerating/divided/topping/fading), today's limit-up count, peak, and leader stock. "
-        "A股题材生命周期：各活跃题材的阶段判定（萌发/主升/分歧/见顶/退潮）、当日涨停家数、峰值与龙头。"
+        "Theme clusters of limit-up stocks for one trading day, grouped by primary driving theme "
+        "and ranked by member count. A股单日涨停题材归簇梯队。数据仅供研究参考，不构成投资建议。"
+    ),
+)
+async def get_theme_clusters(date: str = "", max_clusters: int = 12) -> dict[str, Any]:
+    return await _call("get_theme_clusters", {"date": date, "max_clusters": max_clusters})
+
+
+@mcp.tool(
+    name="get_stock_limit_history",
+    description=(
+        "Full limit-up history archive for a single A-share stock by 6-digit code: every limit-up day "
+        "with consecutive-streak count and reason since 2021-10. 单票全史涨停档案。"
         "数据仅供研究参考，不构成投资建议。"
     ),
 )
-def theme_lifecycle(days: int = 10) -> dict[str, Any]:
-    return asyncio.run(_call("theme_lifecycle", {"days": days}))
+async def get_stock_limit_history(code: str, days: int = 120) -> dict[str, Any]:
+    return await _call("get_stock_limit_history", {"code": code, "days": days})
+
+
+@mcp.tool(
+    name="list_theme_lifecycle",
+    description=(
+        "A-share theme lifecycle stages: active themes with stage, member counts, peak, and leader stock. "
+        "A股题材生命周期。数据仅供研究参考，不构成投资建议。"
+    ),
+)
+async def list_theme_lifecycle(days: int = 10) -> dict[str, Any]:
+    return await _call("list_theme_lifecycle", {"days": days})
 
 
 def main() -> None:
