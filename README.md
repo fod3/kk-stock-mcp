@@ -107,6 +107,14 @@ Claude Code：
 claude mcp add --transport http kk-stock https://keiicapital.cn/mcp
 ```
 
+Cline：
+
+```bash
+cline mcp add kk-stock https://keiicapital.cn/mcp --transport http --yes
+```
+
+轻量 Agent / Lightweight agents：直接 POST JSON-RPC 到 `https://keiicapital.cn/mcp`，请求头 `Accept: application/json`；服务端无状态，不要求接力 session id。
+
 ### 方式二 — stdio 本地桥（给只支持 stdio 的客户端）
 
 ```json
