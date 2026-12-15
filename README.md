@@ -32,6 +32,14 @@ Coverage: every trading day since **2021-10**, finalized after market close.
 
 ## 接入 / Quickstart
 
+### Agent Skill（告诉 agent 如何正确使用这 7 个工具）
+
+```bash
+npx skills add fod3/kk-stock-mcp
+```
+
+仓库根部的 `SKILL.md` 会给兼容 Agent 装入工具选择、有效交易日 workflow、统计口径保留与合规措辞；MCP 端点本身仍需按下文配置。
+
 ### 方式一 — 远程 streamable-http（推荐 / no install）
 
 支持远程 MCP 的客户端直接填：
