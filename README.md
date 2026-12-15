@@ -43,6 +43,14 @@ npx skills add fod3/kk-stock-mcp
 
 仓库根部的 `SKILL.md` 会给兼容 Agent 装入工具选择、有效交易日 workflow、统计口径保留与合规措辞；MCP 端点本身仍需按下文配置。
 
+### Gemini CLI extension
+
+仓库根部已带 `gemini-extension.json`，可一条命令装入 Gemini CLI：
+
+```bash
+gemini extensions install https://github.com/fod3/kk-stock-mcp
+```
+
 ### 方式一 — 远程 streamable-http（推荐 / no install）
 
 支持远程 MCP 的客户端直接填：
