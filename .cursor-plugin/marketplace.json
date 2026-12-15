@@ -1,0 +1,16 @@
+{
+  "name": "kk-stock-mcp-marketplace",
+  "owner": {
+    "name": "KK Capital"
+  },
+  "metadata": {
+    "description": "KK Capital A-share limit-up review MCP plugin marketplace."
+  },
+  "plugins": [
+    {
+      "name": "kk-stock-mcp",
+      "source": ".",
+      "description": "Free read-only China A-share limit-up review data for agents: market KPI, consecutive-board ladders, promotion rates, theme lifecycle, clusters and per-stock history."
+    }
+  ]
+}

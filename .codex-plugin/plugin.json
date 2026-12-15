@@ -1,0 +1,44 @@
+{
+  "name": "kk-stock-mcp",
+  "version": "0.2.0",
+  "description": "Free read-only China A-share limit-up review data for agents: market KPI, consecutive-board ladders, promotion rates, theme lifecycle, clusters and per-stock history.",
+  "author": {
+    "name": "KK Capital",
+    "url": "https://keiicapital.cn"
+  },
+  "homepage": "https://keiicapital.cn/en/mcp-server",
+  "repository": "https://github.com/fod3/kk-stock-mcp",
+  "license": "MIT",
+  "keywords": [
+    "a-share",
+    "china-stocks",
+    "limit-up",
+    "market-data",
+    "mcp",
+    "trading-research"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "KK Capital A-share Review",
+    "shortDescription": "Free read-only China A-share limit-up review data",
+    "longDescription": "Connects agents to KK Capital's free keyless MCP server for China A-share limit-up review facts since October 2021: market KPI, consecutive-board ladders, promotion rates, theme lifecycle, theme clusters, and per-stock history.",
+    "developerName": "KK Capital",
+    "category": "Finance",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://keiicapital.cn/en/mcp-server",
+    "supportURL": "https://github.com/fod3/kk-stock-mcp/issues",
+    "privacyPolicyURL": "https://keiicapital.cn/privacy",
+    "defaultPrompt": [
+      "Use kk-stock to summarize the latest archived China A-share limit-up trading day.",
+      "Use kk-stock to compare recent first-board-to-second-board promotion rates with their sample counts.",
+      "Use kk-stock to inspect one stock's limit-up history since October 2021."
+    ],
+    "composerIcon": "./assets/logo-400.png",
+    "logo": "./assets/logo-400.png",
+    "screenshots": [],
+    "brandColor": "#126347"
+  }
+}

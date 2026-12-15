@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Validate public plugin/MCP discovery manifests without third-party dependencies."""
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+REQUIRED_JSON = [
+    "server.json",
+    "plugin.json",
+    "mcp.json",
+    ".mcp.json",
+    "glama.json",
+    ".claude-plugin/plugin.json",
+    ".claude-plugin/marketplace.json",
+    ".cursor-plugin/plugin.json",
+    ".cursor-plugin/marketplace.json",
+    ".codex-plugin/plugin.json",
+    "gemini-extension.json",
+]
+
+
+def fail(message: str) -> None:
+    print(f"ERROR: {message}")
+    sys.exit(1)
+
+
+def main() -> None:
+    docs = {}
+    for rel in REQUIRED_JSON:
+        path = ROOT / rel
+        if not path.exists():
+            fail(f"missing {rel}")
+        try:
+            docs[rel] = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            fail(f"invalid JSON in {rel}: {exc}")
+
+    if docs["server.json"].get("name") != "io.github.fod3/kk-stock-mcp":
+        fail("server.json name drifted")
+    if docs["mcp.json"]["mcpServers"]["kk-stock"].get("type") != "streamable-http":
+        fail("Open Agent Plugins mcp.json must use streamable-http")
+    if docs[".mcp.json"]["mcpServers"]["kk-stock"].get("type") != "http":
+        fail("Claude-compatible .mcp.json must use http")
+    for rel in ("plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
+        if docs[rel].get("version") != docs["server.json"].get("version"):
+            fail(f"version drift in {rel}")
+        if not docs[rel].get("description"):
+            fail(f"missing description in {rel}")
+    skill = ROOT / "skills" / "kk-stock-mcp" / "SKILL.md"
+    if not skill.exists():
+        fail("missing skills/kk-stock-mcp/SKILL.md")
+    head = skill.read_text(encoding="utf-8").split("---", 2)
+    if len(head) < 3 or "name: kk-stock-mcp" not in head[1]:
+        fail("SKILL.md frontmatter missing matching name")
+    print(f"validated {len(REQUIRED_JSON)} JSON manifests plus SKILL.md")
+
+
+if __name__ == "__main__":
+    main()

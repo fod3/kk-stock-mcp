@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "kk-stock-mcp-marketplace",
+  "owner": {
+    "name": "KK Capital",
+    "url": "https://keiicapital.cn"
+  },
+  "metadata": {
+    "description": "KK Capital A-share limit-up review MCP plugin marketplace.",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "kk-stock-mcp",
+      "source": "./",
+      "description": "Free read-only China A-share limit-up review data for agents: market KPI, consecutive-board ladders, promotion rates, theme lifecycle, clusters and per-stock history.",
+      "version": "0.2.0",
+      "author": {
+        "name": "KK Capital",
+        "url": "https://keiicapital.cn"
+      },
+      "homepage": "https://keiicapital.cn/en/mcp-server",
+      "repository": "https://github.com/fod3/kk-stock-mcp",
+      "license": "MIT",
+      "category": "finance",
+      "keywords": [
+        "a-share",
+        "china-stocks",
+        "limit-up",
+        "market-data",
+        "mcp",
+        "trading-research"
+      ],
+      "skills": "./skills/",
+      "mcpServers": {
+        "kk-stock": {
+          "type": "http",
+          "url": "https://keiicapital.cn/mcp"
+        }
+      },
+      "strict": true
+    }
+  ]
+}
