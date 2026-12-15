@@ -25,9 +25,9 @@ KK Capital is an A-share review platform covering limit-up review, ladders, them
 | `get_promotion_rate` | N板次日晋级 N+1 的历史比例，含样本数与全史基线 | Historical N-board to N+1 promotion-rate statistics with sample sizes |
 | `get_theme_clusters` | 单日涨停股题材归簇梯队 | Theme clusters of one day's limit-up stocks |
 | `get_stock_limit_history` | **单票全史涨停档案**（2021-10 以来每次涨停/连板与原因） | **Full limit-up history of one stock since 2021-10** |
-| `list_theme_lifecycle` | 题材生命周期：萌发/主升/分歧/见顶/退潮+龙头 | Market themes with lifecycle stage, counts, leaders |
+| `list_theme_lifecycle` | 题材生命周期：前置混沌/试爆/确认/主升/见顶/退潮/真空交接+龙头 | Market themes with lifecycle stage, counts, leaders |
 
-覆盖：2021年10月以来全部交易日，收盘后定版（约北京时间15:30）。
+覆盖：2021年10月以来全部交易日，收盘后定版（通常北京时间19:00前后）。
 Coverage: every trading day since **2021-10**, finalized after market close.
 
 ## 接入 / Quickstart
