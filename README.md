@@ -8,6 +8,8 @@
 
 托管 streamable-http 端点（免安装直连）: `https://keiicapital.cn/mcp`
 
+[Add to Cursor / 一键装入 Cursor](https://cursor.com/install-mcp?name=kk-stock-mcp&config=eyJ0eXBlIjoic3RyZWFtYWJsZS1odHRwIiwidXJsIjoiaHR0cHM6Ly9rZWlpY2FwaXRhbC5jbi9tY3AifQ%3D%3D)（仓库已带 `.cursor-plugin/plugin.json` + `mcp.json`，也可直接提交 Marketplace 审核）
+
 面向「A股涨停复盘 MCP / 连板天梯 MCP / 涨停梯队 / 一进二晋级率 / 题材生命周期 / 单票涨停历史」场景的免费只读数据接口。中文接入页：[keiicapital.cn/mcp-server](https://keiicapital.cn/mcp-server)；English landing page：[keiicapital.cn/en/mcp-server](https://keiicapital.cn/en/mcp-server)。
 
 ## 平台定位 / Platform
