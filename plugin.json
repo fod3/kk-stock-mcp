@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kk-stock-mcp",
+  "version": "0.2.0",
+  "description": "Free read-only China A-share limit-up review data for agents: market KPI, consecutive-board ladders, promotion rates, theme lifecycle, clusters and per-stock history.",
+  "author": {
+    "name": "KK Capital",
+    "url": "https://keiicapital.cn"
+  },
+  "homepage": "https://keiicapital.cn/en/mcp-server",
+  "repository": "https://github.com/fod3/kk-stock-mcp",
+  "license": "MIT",
+  "keywords": [
+    "a-share",
+    "china-stocks",
+    "limit-up",
+    "market-data",
+    "mcp",
+    "trading-research"
+  ]
+}
