@@ -1,0 +1,53 @@
+# Install KK Capital MCP for an agent
+
+Use the hosted remote server. Do not clone, build, install Python packages, or ask the user for credentials.
+
+## MCP configuration
+
+```json
+{
+  "mcpServers": {
+    "kk-stock": {
+      "type": "streamable-http",
+      "url": "https://keiicapital.cn/mcp"
+    }
+  }
+}
+```
+
+If the client does not have a `type` field for remote servers, configure only:
+
+```json
+{
+  "mcpServers": {
+    "kk-stock": {
+      "url": "https://keiicapital.cn/mcp"
+    }
+  }
+}
+```
+
+The server is free, read-only, keyless, and publicly reachable. No signup, OAuth, API key, local database, or write permission is required.
+
+## Verify after configuration
+
+1. List tools. Exactly 7 tools should be available.
+2. Call `list_trade_dates` with `limit=3` before date-scoped queries.
+3. If the user asks for market KPI or a ladder, choose a date returned by `list_trade_dates` instead of guessing.
+
+## Optional local stdio bridge
+
+Only use this when the client supports stdio but not remote/streamable HTTP:
+
+```json
+{
+  "mcpServers": {
+    "kk-stock": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/fod3/kk-stock-mcp", "kk-stock-mcp"]
+    }
+  }
+}
+```
+
+The bridge forwards to the same hosted endpoint and still requires no credentials.

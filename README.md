@@ -43,7 +43,7 @@ Coverage: every trading day since **2021-10**, finalized after market close.
 npx skills add fod3/kk-stock-mcp
 ```
 
-仓库根部的 `SKILL.md` 会给兼容 Agent 装入工具选择、有效交易日 workflow、统计口径保留与合规措辞；MCP 端点本身仍需按下文配置。
+仓库根部的 `SKILL.md` 会给兼容 Agent 装入工具选择、有效交易日 workflow、统计口径保留与合规措辞；`llms-install.md` 是给 Cline/Cursor 等安装型 Agent 的最短远程配置说明。MCP 端点本身仍需按下文配置。
 
 ### Gemini CLI extension
 
