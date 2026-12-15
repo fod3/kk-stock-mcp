@@ -8,7 +8,7 @@
 
 托管 streamable-http 端点（免安装直连）: `https://keiicapital.cn/mcp`
 
-面向「A股涨停复盘 MCP / 连板天梯 MCP / 涨停梯队 / 一进二晋级率 / 题材生命周期 / 单票涨停历史」场景的免费只读数据接口。中文接入页：[keiicapital.cn/mcp-server](https://keiicapital.cn/mcp-server)。
+面向「A股涨停复盘 MCP / 连板天梯 MCP / 涨停梯队 / 一进二晋级率 / 题材生命周期 / 单票涨停历史」场景的免费只读数据接口。中文接入页：[keiicapital.cn/mcp-server](https://keiicapital.cn/mcp-server)；English landing page：[keiicapital.cn/en/mcp-server](https://keiicapital.cn/en/mcp-server)。
 
 ## 平台定位 / Platform
 
