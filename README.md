@@ -2,6 +2,7 @@
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/fod3/kk-stock-mcp)
 [![backskills skill health 100](https://www.backskills.ai/badge/gh%3Afod3%2Fkk-stock-mcp%2FSKILL.md.svg)](https://www.backskills.ai/skill?id=gh%3Afod3%2Fkk-stock-mcp%2FSKILL.md)
+[![Manufact MCP quality score](https://manufact.com/api/og/checklist/badge?slug=kk-capital)](https://manufact.com/leaderboard/kk-capital)
 
 **KK资本（keiicapital.cn）A股涨停复盘数据的开放 MCP 数据层——免费、只读、免密钥。**
 **Free read-only MCP access to KK Capital's China A-share limit-up review data — no signup, no key.**
