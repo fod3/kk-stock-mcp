@@ -39,7 +39,7 @@ KK Capital is an A-share review platform covering limit-up review, ladders, them
 
 | 工具 Tool | 返回什么 | What it returns |
 |---|---|---|
-| `list_trade_dates` | 有复盘归档的交易日清单（导航件，先用它选日期） | Recent trading dates with archives (use first) |
+| `list_trade_dates` | 有复盘归档的交易日清单；`include_market_series=true` 可一次返回批量紧凑市场KPI序列 | Recent trading dates with archives; optional compact market-KPI series for bulk scans |
 | `get_market_overview` | 单日市场 KPI：涨停/炸板/封板率/连板/最高板 | Market KPI for one day: limit-up, broken, seal rate, lianban count, max board |
 | `get_limit_ladder` | 连板天梯：按板位分层（2板+），含涨停原因 | Consecutive limit-up stocks grouped by board height with reasons |
 | `get_promotion_rate` | N板次日晋级 N+1 的历史比例，含样本数与全史基线 | Historical N-board to N+1 promotion-rate statistics with sample sizes |

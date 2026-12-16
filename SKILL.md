@@ -27,7 +27,7 @@ No signup, API key, or authentication is required. The endpoint is read-only.
 
 ## Tool map
 
-- `list_trade_dates`: trading dates with finalized review archives.
+- `list_trade_dates`: trading dates with finalized review archives. Set `include_market_series=true` when scanning many days; it returns compact market KPI rows in one call instead of requiring one `get_market_overview` call per day.
 - `get_market_overview`: market KPI for one day — limit-up count, broken-limit count, seal rate, consecutive-board count, highest board.
 - `get_limit_ladder`: one day's consecutive-board ladder grouped by board height, with limit-up reasons.
 - `get_promotion_rate`: historical promotion-rate statistics from N board to N+1 board, with sample size and baseline.
@@ -38,7 +38,7 @@ No signup, API key, or authentication is required. The endpoint is read-only.
 ## Non-negotiable data discipline
 
 1. For date-scoped questions, call `list_trade_dates` first unless the user supplied a date you know has an archive. `get_market_overview`, `get_limit_ladder`, and `get_theme_clusters` error on dates without finalized archives.
-2. Empty `date` means the latest finalized trading day, not today's intraday state. Never present archived data as realtime market data.
+2. Empty `date` means the latest finalized trading day, not today's intraday state. Never present archived data as realtime market data. For multi-day market breadth scans, prefer `list_trade_dates` with `include_market_series=true`; use single-day `get_market_overview` calls only when full single-day fields such as `limit_down` are needed.
 3. Preserve the exact trade date, lookback window, board level, sample size, and timezone when reporting statistics.
 4. If the user asks about today before the archive is finalized, say that only finalized data is available and use the latest archived day instead of guessing.
 5. If a tool returns an error object or hint, choose a valid archived date; do not fill gaps with inference.
