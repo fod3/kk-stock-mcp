@@ -51,14 +51,13 @@ Qwen Code 0.30.3 verified that the installed extension exposes the `kk-stock` MC
 
 ## Qoder CLI plugin
 
-If the client is Qoder CLI, add the repository marketplace and install the plugin:
+If the client is Qoder CLI, install the verified plugin ZIP:
 
 ```bash
-qodercli plugins marketplace add fod3/kk-stock-mcp
-qodercli plugins install kk-stock-mcp@kk-stock-mcp-marketplace
+qodercli plugins install https://github.com/fod3/kk-stock-mcp/releases/download/v0.2.0/kk-stock-mcp-qoder-plugin-0.2.0.zip
 ```
 
-Qoder CLI 1.1.114 validated the plugin as having one MCP server and installed/enabled it successfully. Interactive use requires a Qoder account.
+Qoder CLI 1.1.114 validated the plugin as having one MCP server and installed/enabled the remote ZIP successfully. Interactive use requires a Qoder account.
 
 ## Verify after configuration
 
