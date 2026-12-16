@@ -26,6 +26,7 @@ Independent live checks: [Manufact 85/100 Grade A](https://manufact.com/leaderbo
 [Add to Cursor / 一键装入 Cursor](https://cursor.com/install-mcp?name=kk-stock-mcp&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8va2VpaWNhcGl0YWwuY24vbWNwIn0%3D)（仓库已带 `.cursor-plugin/plugin.json` + Cursor专用 `.cursor-plugin/mcp.json`，也可直接提交 Marketplace 审核）
 [Add to VS Code / 一键装入 VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522kk-stock%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%2F%2Fkeiicapital.cn%2Fmcp%2522%257D)
 [Add connector in Claude / 在 Claude 添加连接器](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=KK%20Capital%20A-share%20Review&connectorUrl=https%3A%2F%2Fkeiicapital.cn%2Fmcp)
+Kimi Code：`/plugins install https://github.com/fod3/kk-stock-mcp/tree/main`（Kimi Code CLI 2.10.1 实测 connected / 7 tools）
 
 面向「A股涨停复盘 MCP / 连板天梯 MCP / 涨停梯队 / 一进二晋级率 / 题材生命周期 / 单票涨停历史」场景的免费只读数据接口。中文接入页：[keiicapital.cn/mcp-server](https://keiicapital.cn/mcp-server)；English landing page：[keiicapital.cn/en/mcp-server](https://keiicapital.cn/en/mcp-server)。
 

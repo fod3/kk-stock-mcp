@@ -29,6 +29,16 @@ If the client does not have a `type` field for remote servers, configure only:
 
 The server is free, read-only, keyless, and publicly reachable. No signup, OAuth, API key, local database, or write permission is required.
 
+## Kimi Code native plugin
+
+If the client is Kimi Code, prefer the repository's native plugin manifest instead of hand-writing MCP JSON:
+
+```text
+/plugins install https://github.com/fod3/kk-stock-mcp/tree/main
+```
+
+Kimi Code CLI 2.10.1 verified this path as `connected / 7 tools`.
+
 ## Verify after configuration
 
 1. List tools. Exactly 7 tools should be available.
