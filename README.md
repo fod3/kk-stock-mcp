@@ -95,6 +95,16 @@ gemini extensions install https://github.com/fod3/kk-stock-mcp
 https://keiicapital.cn/mcp
 ```
 
+装好后第一句可以这样问 / After installing, ask:
+
+```text
+用 KK Capital MCP 总结最新归档交易日的A股涨停复盘。先列有效交易日，再给市场KPI、最高板、连板梯度和主要题材；明确这是历史复盘数据，不提供投资建议。
+```
+
+```text
+Use the KK Capital MCP to summarize the latest archived trading day's China A-share limit-up review. List valid dates first, then market KPI, highest board, ladder shape and major themes. Treat it as historical review data, not investment advice.
+```
+
 ChatGPT Business/Enterprise/Edu（网页版，需 workspace admin/owner 或授权成员）：Plugins → + → Add custom MCP server → public endpoint 填上面的 URL → Authentication 选 none。官方步骤：[Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)。
 
 通用 JSON（客户端若要求显式 type）：
