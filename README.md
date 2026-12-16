@@ -10,7 +10,7 @@
 
 托管 streamable-http 端点（免安装直连）: `https://keiicapital.cn/mcp`
 
-![Live keyless MCP JSON-RPC demo](assets/demo-jsonrpc.png)
+![Live keyless MCP JSON-RPC demo](assets/demo-keyless-mcp.webp)
 
 Independent live checks: [Manufact 85/100 Grade A](https://manufact.com/leaderboard/kk-capital) · [Does It MCP open / 7 tools](https://doesitmcp.com/yesitdoes/fod3-kk-stock-mcp) · [Glama connector](https://glama.ai/mcp/connectors/io.github.fod3/kk-stock-mcp) · [MCPServers.org](https://mcpservers.org/servers/fod3/kk-stock-mcp) · [Serverdex Grade A](https://serverdex.io/server/io-github-fod3-kk-stock-mcp)
 
