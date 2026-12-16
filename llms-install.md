@@ -39,6 +39,16 @@ If the client is Kimi Code, prefer the repository's native plugin manifest inste
 
 Kimi Code CLI 2.10.1 verified this path as `connected / 7 tools`.
 
+## Qwen Code extension
+
+If the client is Qwen Code, install the repository extension:
+
+```bash
+qwen extensions install fod3/kk-stock-mcp:kk-stock-mcp
+```
+
+Qwen Code 0.30.3 verified that the installed extension exposes the `kk-stock` MCP server. Restart Qwen Code and inspect `/mcp`.
+
 ## Verify after configuration
 
 1. List tools. Exactly 7 tools should be available.

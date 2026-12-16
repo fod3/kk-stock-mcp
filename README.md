@@ -104,6 +104,16 @@ Kimi Work 桌面端也可以用内置 Plugin Builder 导入本仓库：在会话
 
 生成后在 Plugins → Personal 点 `+` 安装。个人插件导入不等于官方市场上架；官方市场发布仍需在插件详情页申请并通过 Kimi 审核。
 
+### Qwen Code extension
+
+Qwen Code 0.30.3 实测可安装本仓库扩展，并在扩展详情里暴露 `kk-stock` MCP server。安装命令：
+
+```bash
+qwen extensions install fod3/kk-stock-mcp:kk-stock-mcp
+```
+
+安装后重启 Qwen Code，用 `/mcp` 查看连接状态。仓库使用当前发布的 Agent Plugins 1.1.0 manifest；1.1.0 允许 server-level `extensions`，避免 Qwen/Codex 类客户端把含 OpenAI auth metadata 的 MCP server 整条丢弃。
+
 ### 方式一 — 远程 streamable-http（推荐 / no install）
 
 支持远程 MCP 的客户端直接填：
