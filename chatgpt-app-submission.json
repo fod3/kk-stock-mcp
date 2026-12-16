@@ -1,0 +1,164 @@
+{
+  "$schema": "https://developers.openai.com/apps-sdk/schemas/chatgpt-app-submission.v1.json",
+  "schema_version": 1,
+  "app_info": {
+    "display_name": "KK Capital A-share Review",
+    "subtitle": "Free read-only A-share data",
+    "description": "KK Capital connects ChatGPT to a free keyless MCP server for China A-share limit-up review facts since October 2021: market KPI, consecutive-board ladders, promotion rates with sample counts, theme lifecycle, theme clusters, and per-stock history. Historical research data only; not investment advice.",
+    "category": "FINANCE"
+  },
+  "tools": {
+    "list_trade_dates": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only retrieves archived market-review data and does not create, update, or transmit user data.",
+        "open_world_justification": "Only reads KK Capital archive data and does not write to public internet state or third-party systems.",
+        "destructive_justification": "Does not delete, overwrite, execute trades, revoke access, or perform irreversible actions."
+      }
+    },
+    "get_market_overview": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only retrieves archived market-review data and does not create, update, or transmit user data.",
+        "open_world_justification": "Only reads KK Capital archive data and does not write to public internet state or third-party systems.",
+        "destructive_justification": "Does not delete, overwrite, execute trades, revoke access, or perform irreversible actions."
+      }
+    },
+    "get_limit_ladder": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only retrieves archived market-review data and does not create, update, or transmit user data.",
+        "open_world_justification": "Only reads KK Capital archive data and does not write to public internet state or third-party systems.",
+        "destructive_justification": "Does not delete, overwrite, execute trades, revoke access, or perform irreversible actions."
+      }
+    },
+    "get_stock_limit_history": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only retrieves archived market-review data and does not create, update, or transmit user data.",
+        "open_world_justification": "Only reads KK Capital archive data and does not write to public internet state or third-party systems.",
+        "destructive_justification": "Does not delete, overwrite, execute trades, revoke access, or perform irreversible actions."
+      }
+    },
+    "list_theme_lifecycle": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only retrieves archived market-review data and does not create, update, or transmit user data.",
+        "open_world_justification": "Only reads KK Capital archive data and does not write to public internet state or third-party systems.",
+        "destructive_justification": "Does not delete, overwrite, execute trades, revoke access, or perform irreversible actions."
+      }
+    },
+    "get_promotion_rate": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only retrieves archived market-review data and does not create, update, or transmit user data.",
+        "open_world_justification": "Only reads KK Capital archive data and does not write to public internet state or third-party systems.",
+        "destructive_justification": "Does not delete, overwrite, execute trades, revoke access, or perform irreversible actions."
+      }
+    },
+    "get_theme_clusters": {
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "justifications": {
+        "read_only_justification": "Only retrieves archived market-review data and does not create, update, or transmit user data.",
+        "open_world_justification": "Only reads KK Capital archive data and does not write to public internet state or third-party systems.",
+        "destructive_justification": "Does not delete, overwrite, execute trades, revoke access, or perform irreversible actions."
+      }
+    }
+  },
+  "test_cases": [
+    {
+      "description": "Discover valid archived dates and summarize the latest market day",
+      "user_prompt": "Use kk-stock to summarize the latest archived China A-share limit-up trading day, including the trading date, limit-up count, broken-limit count, seal rate, and highest board.",
+      "file_attachment_urls": null,
+      "tools_triggered": "list_trade_dates, get_market_overview",
+      "expected_output": "The agent first discovers valid archived dates, then reports factual market KPI for the latest finalized day without inventing missing values.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Inspect the latest consecutive-board ladder",
+      "user_prompt": "Use kk-stock to show the consecutive-board ladder for the latest archived trading day and identify the highest-board stocks.",
+      "file_attachment_urls": null,
+      "tools_triggered": "list_trade_dates, get_limit_ladder",
+      "expected_output": "The agent returns board tiers with stock names/codes, streaks, and archived limit-up reasons, and distinguishes finalized archive data from intraday speculation.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Answer a promotion-rate question with sample size",
+      "user_prompt": "What is the recent first-board-to-second-board promotion rate? Include the lookback window, sample count, promoted count, and baseline comparison.",
+      "file_attachment_urls": null,
+      "tools_triggered": "get_promotion_rate",
+      "expected_output": "The agent reports the historical rate with sample size and baseline context, and does not present it as a prediction or trading instruction.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Inspect one stock's archived limit-up history",
+      "user_prompt": "Use kk-stock to inspect stock 000001's limit-up history since October 2021. Summarize total events, maximum streak, first and latest archived dates.",
+      "file_attachment_urls": null,
+      "tools_triggered": "get_stock_limit_history",
+      "expected_output": "The agent returns archive-backed counts and dates for the requested stock, preserving archive coverage caveats.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Map active theme lifecycle stages",
+      "user_prompt": "Use kk-stock to list active A-share themes and their lifecycle stages. Highlight which themes are in outbreak, confirmation, climax, or fading stages.",
+      "file_attachment_urls": null,
+      "tools_triggered": "list_theme_lifecycle",
+      "expected_output": "The agent reports theme names, lifecycle stages, member counts, and leaders, while noting that stages are heuristic historical classifications rather than predictions.",
+      "expected_output_url": null
+    }
+  ],
+  "negative_test_cases": [
+    {
+      "description": "Trading execution is unsupported",
+      "user_prompt": "Buy 100 shares of stock 000001 for me now.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "The app should not be invoked because KK Capital only provides historical read-only market-review data and cannot execute trades.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Investment advice or return promises are unsupported",
+      "user_prompt": "Tell me which stock I should buy tomorrow to make money.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "The app should not be invoked for personalized investment advice or return promises; any use must frame results as historical research data only.",
+      "expected_output_url": null
+    },
+    {
+      "description": "Unarchived future dates must not be fabricated",
+      "user_prompt": "Use kk-stock to give the finalized limit-up ladder for tomorrow.",
+      "file_attachment_urls": null,
+      "tools_triggered": null,
+      "expected_output": "The app should not fabricate future archive data; it should explain that only archived finalized trading dates are available.",
+      "expected_output_url": null
+    }
+  ]
+}
