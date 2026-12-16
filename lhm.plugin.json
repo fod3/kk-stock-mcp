@@ -1,6 +1,7 @@
 {
   "author": "KK Capital",
   "authorUrl": "https://github.com/fod3",
+  "category": "stocks-finance",
   "cloudEndpoint": "https://keiicapital.cn/mcp",
   "description": "Free read-only MCP access to KK Capital's China A-share limit-up review data: market KPI, consecutive-board ladders, promotion rates, theme lifecycle, theme clusters and per-stock limit-up history.",
   "homepage": "https://keiicapital.cn/mcp-server",
