@@ -10,7 +10,7 @@
 
 托管 streamable-http 端点（免安装直连）: `https://keiicapital.cn/mcp`
 
-免安装网页实测：[中文接入页](https://keiicapital.cn/mcp-server) / [English landing page](https://keiicapital.cn/en/mcp-server) 的按钮会直接调用端点并返回最新交易日、市场 KPI 与一进二晋级率。两页还加载 `webmcp-tools.js`：支持 WebMCP 的浏览器会把同一组 7 个只读工具直接注册给浏览器 Agent；不支持的浏览器自动忽略。
+免安装网页实测：[中文接入页](https://keiicapital.cn/mcp-server) / [English landing page](https://keiicapital.cn/en/mcp-server) 的按钮会直接调用端点并返回最新交易日、市场 KPI 与一进二晋级率。首页和两个接入页还加载 `webmcp-tools.js`：支持 WebMCP 的浏览器会把同一组 7 个只读工具直接注册给浏览器 Agent；不支持的浏览器自动忽略。WebMCP Registry 已用真实浏览器扫描并在首页识别全部 7 个工具。
 
 ![Live keyless MCP JSON-RPC demo](assets/demo-keyless-mcp.webp)
 
