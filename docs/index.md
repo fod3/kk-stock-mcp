@@ -44,7 +44,10 @@ Seven read-only tools cover:
 - MCP server card: <https://keiicapital.cn/.well-known/mcp/server-card.json>
 - Registry server description mirror: <https://keiicapital.cn/server.json>
 - RFC 9727 API catalog: <https://keiicapital.cn/.well-known/api-catalog>
+- ARD manifest: <https://keiicapital.cn/.well-known/ard.json>
+- Agent Skills discovery index: <https://keiicapital.cn/.well-known/agent-skills/index.json>
 - Public agent instructions: <https://keiicapital.cn/AGENTS.md>
+- agents.txt: <https://keiicapital.cn/agents.txt>
 - llms.txt: <https://keiicapital.cn/llms.txt>
 
 Data is historical research material only, not investment advice.
