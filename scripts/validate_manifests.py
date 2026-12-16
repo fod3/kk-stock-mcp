@@ -17,6 +17,7 @@ REQUIRED_JSON = [
     ".cursor-plugin/marketplace.json",
     ".codex-plugin/plugin.json",
     "gemini-extension.json",
+    "kimi.plugin.json",
 ]
 
 
@@ -38,6 +39,10 @@ def main() -> None:
 
     if docs["server.json"].get("name") != "io.github.fod3/kk-stock-mcp":
         fail("server.json name drifted")
+    if docs["plugin.json"].get("$schema") != "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json":
+        fail("plugin.json must use Agent Plugins 1.1.0 so MCP server extensions remain valid")
+    if docs["mcp.json"].get("$schema") != "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json":
+        fail("mcp.json must use Agent Plugins 1.1.0 so MCP server extensions remain valid")
     if docs["mcp.json"]["mcpServers"]["kk-stock"].get("type") != "streamable-http":
         fail("Open Agent Plugins mcp.json must use streamable-http")
     if docs[".mcp.json"]["mcpServers"]["kk-stock"].get("type") != "http":
