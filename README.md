@@ -52,6 +52,14 @@ Coverage: every trading day since **2021-10**, finalized after market close.
 
 ### Agent Skill（告诉 agent 如何正确使用这 7 个工具）
 
+Claude Code 2.1.275+ 一条命令安装插件（含 MCP 连接与使用 skill）：
+
+```text
+/plugin install kk-stock-mcp --marketplace fod3/kk-stock-mcp
+```
+
+通用 Agent 也可用 skills 安装器：
+
 ```bash
 npx skills add fod3/kk-stock-mcp
 ```
