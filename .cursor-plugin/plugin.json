@@ -16,5 +16,6 @@
     "mcp",
     "trading-research"
   ],
-  "logo": "assets/logo.svg"
+  "logo": "assets/logo.svg",
+  "mcpServers": "./.cursor-plugin/mcp.json"
 }
