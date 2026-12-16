@@ -1,0 +1,49 @@
+{
+  "name": "kk-stock-mcp",
+  "version": "0.2.0",
+  "description": "Free read-only China A-share limit-up review facts through MCP.",
+  "keywords": [
+    "a-share",
+    "china-stocks",
+    "limit-up",
+    "market-data",
+    "mcp",
+    "trading-research"
+  ],
+  "homepage": "https://keiicapital.cn/en/mcp-server",
+  "license": "MIT",
+  "skills": "./skills/",
+  "sessionStart": {
+    "skill": "kk-stock-mcp"
+  },
+  "mcpServers": {
+    "kk-stock": {
+      "url": "https://keiicapital.cn/mcp"
+    }
+  },
+  "interface": {
+    "displayName": "KK Capital A-share Review",
+    "shortDescription": "A-share review data",
+    "longDescription": "Free read-only access to KK Capital's China A-share limit-up review archive since October 2021: valid trading dates, market KPI, consecutive-board ladders, promotion-rate baselines, theme lifecycle and per-stock limit-up history. Historical research data only; not investment advice.",
+    "developerName": "KK Capital",
+    "websiteURL": "https://keiicapital.cn/en/mcp-server",
+    "tryPrompts": [
+      "用 KK Capital MCP 总结最新归档交易日的A股涨停复盘。",
+      "查询最近60个交易日一进二晋级率，并保留样本数和窗口。",
+      "查看 000001 自2021年10月以来的涨停履历。"
+    ],
+    "defaultLocale": "en-US",
+    "mcpOverrides": {
+      "kk-stock": {
+        "displayName": "KK Capital market data",
+        "description": "Free read-only A-share limit-up review archive."
+      }
+    },
+    "skillOverrides": {
+      "kk-stock-mcp": {
+        "displayName": "A-share review workflows",
+        "description": "Use valid dates, baseline statistics and compliance guardrails."
+      }
+    }
+  }
+}
