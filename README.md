@@ -12,7 +12,7 @@
 
 ![Live keyless MCP JSON-RPC demo](assets/demo-keyless-mcp.webp)
 
-Independent live checks: [Manufact 85/100 Grade A](https://manufact.com/leaderboard/kk-capital) · [Does It MCP open / 7 tools](https://doesitmcp.com/yesitdoes/fod3-kk-stock-mcp) · [Glama connector](https://glama.ai/mcp/connectors/io.github.fod3/kk-stock-mcp) · [MCPServers.org](https://mcpservers.org/servers/fod3/kk-stock-mcp) · [Serverdex Grade A](https://serverdex.io/server/io-github-fod3-kk-stock-mcp)
+Independent live checks: [Manufact 85/100 Grade A](https://manufact.com/leaderboard/kk-capital) · [Does It MCP open endpoint](https://doesitmcp.com/yesitdoes/fod3-kk-stock-mcp) · [Glama connector](https://glama.ai/mcp/connectors/io.github.fod3/kk-stock-mcp) · [MCPServers.org](https://mcpservers.org/servers/fod3/kk-stock-mcp) · [Serverdex Grade A](https://serverdex.io/server/io-github-fod3-kk-stock-mcp)
 
 <details>
 <summary>More independent directories, mirrors and live checks (27)</summary>
