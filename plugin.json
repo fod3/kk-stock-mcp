@@ -95,7 +95,8 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "This plugin does not sell products, process payments, execute trades, or manage money."
+        "commerce_description": "This plugin does not sell products, process payments, execute trades, or manage money.",
+        "demo_recording_url": "https://github.com/fod3/kk-stock-mcp/releases/download/v0.2.0/kk-capital-mcp-openai-demo.mp4"
       },
       "publication": {
         "countries": [],
