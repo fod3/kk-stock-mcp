@@ -1,0 +1,2400 @@
+{
+  "author": "KK Capital",
+  "authorUrl": "https://github.com/fod3",
+  "cloudEndpoint": "https://keiicapital.cn/mcp",
+  "description": "Free read-only MCP access to KK Capital's China A-share limit-up review data: market KPI, consecutive-board ladders, promotion rates, theme lifecycle, theme clusters and per-stock limit-up history.",
+  "homepage": "https://keiicapital.cn/mcp-server",
+  "icon": "https://keiicapital.cn/apple-touch-icon.png",
+  "identifier": "fod3-kk-stock-mcp",
+  "name": "KK Capital A-share Limit-up Review",
+  "prompts": [
+    {
+      "name": "daily_limit_up_review",
+      "title": "A股每日涨停复盘",
+      "description": "Guide an agent through KK Capital's daily limit-up review workflow using archived facts only.",
+      "arguments": [
+        {
+          "name": "date",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "first_second_baseline_check",
+      "title": "一进二历史基线校验",
+      "description": "Check first-board-to-second-board continuation against sample size and historical baseline without turning it into a prediction.",
+      "arguments": [
+        {
+          "name": "lookback_days",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "theme_rotation_compare",
+      "title": "题材轮动与生命周期对比",
+      "description": "Compare active A-share themes by lifecycle stage, member evidence and leader history using archived MCP facts.",
+      "arguments": [
+        {
+          "name": "theme",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "stock_limit_up_pedigree",
+      "title": "单票涨停履历档案",
+      "description": "Build a factual single-stock limit-up pedigree from the archive since 2021-10, separating events, streaks and reasons.",
+      "arguments": [
+        {
+          "name": "code",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "resources": [],
+  "tools": [
+    {
+      "name": "list_trade_dates",
+      "title": "列出有复盘归档的交易日",
+      "description": "列出有复盘归档的 A 股交易日（新的在前）——调用 get_market_overview / get_limit_ladder 之前必须先用它选有效日期：那两个工具对无归档日期会报错，本清单就是「哪些交易日有数据」的权威答案。get_stock_limit_history 和 list_theme_lifecycle 按日期区间工作，不需要它。只读、免鉴权；归档覆盖 2021-10 以来全部交易日。参数：limit=返回日期条数（默认30，上限250）；include_market_series=true时附带这些日期的紧凑市场KPI序列，批量研究不必逐日重复调用get_market_overview。List recent A-share trading dates that have finalized limit-up review archives, newest first — the authoritative answer to which days have data; use it FIRST before date-scoped tools. Parameters: limit number of dates to return (default 30, max 250); include_market_series=true adds compact market KPI rows for bulk historical scans without one get_market_overview request per day. Read-only, no authentication. 数据仅供研究参考，不构成投资建议。数据来源：KK资本（keiicapital.cn）A股涨停复盘工作台；收盘定版数据不改，归档自2021-10起连续1200+个交易日。Source: KK Capital (keiicapital.cn) A-share limit-up review archive, finalized after close.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "default": 30,
+            "description": "Use a small slice for quick date selection or a deeper slice when scanning older archives / 快速选日期取小切片，扫描更早归档取更深切片",
+            "maximum": 250,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "include_market_series": {
+            "default": false,
+            "description": "Set true for bulk historical scans to include compact market KPI rows aligned with the returned dates; compact rows omit limit_down and repeated source/disclaimer text / 批量历史研究时设为true，返回与日期对齐的紧凑市场KPI序列；紧凑行不含limit_down和逐日重复source/disclaimer",
+            "title": "Include Market Series",
+            "type": "boolean"
+          }
+        },
+        "title": "list_trade_datesArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "trade_dates": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Archived trading dates in ISO 8601 format, newest first.",
+            "title": "Trade Dates"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of trading dates returned in this response.",
+            "title": "Count"
+          },
+          "archive_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Total number of archived trading days available.",
+            "title": "Archive Days"
+          },
+          "coverage_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Archive coverage scope and continuity caveat.",
+            "title": "Coverage Note"
+          },
+          "market_series": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/CompactMarketOverviewOutput"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional compact market KPI rows aligned with trade_dates when include_market_series is true.",
+            "title": "Market Series"
+          },
+          "market_series_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of compact market KPI rows returned.",
+            "title": "Market Series Count"
+          },
+          "market_series_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Scope and omission notes for the compact market KPI series.",
+            "title": "Market Series Note"
+          },
+          "disclaimer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Research-use disclaimer; this data is not investment advice.",
+            "title": "Disclaimer"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Data source and product attribution.",
+            "title": "Source"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Machine-readable error when the request cannot be served.",
+            "title": "Error"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Actionable suggestion for correcting the request or choosing the next call.",
+            "title": "Hint"
+          }
+        },
+        "$defs": {
+          "CompactMarketOverviewOutput": {
+            "description": "Compact daily market KPI row for bulk historical scans; intentionally excludes repeated source/disclaimer text and the full single-day limit-down field.",
+            "properties": {
+              "date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Trading date in ISO 8601 format.",
+                "title": "Date"
+              },
+              "limit_up": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Number of stocks that closed sealed at limit-up.",
+                "title": "Limit Up"
+              },
+              "broken_limit": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Number of stocks that touched limit-up but failed to seal at close.",
+                "title": "Broken Limit"
+              },
+              "lianban": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Number of stocks with at least two consecutive limit-ups.",
+                "title": "Lianban"
+              },
+              "max_board": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Highest consecutive-board count in the market that day.",
+                "title": "Max Board"
+              },
+              "seal_rate_pct": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Percent of limit-up attempts still sealed at close.",
+                "title": "Seal Rate Pct"
+              },
+              "zhaban_rate_pct": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Percent of limit-up attempts that broke before close.",
+                "title": "Zhaban Rate Pct"
+              },
+              "total_attempts": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Total limit-up attempts: sealed limit-ups plus broken limit-ups.",
+                "title": "Total Attempts"
+              }
+            },
+            "title": "CompactMarketOverviewOutput",
+            "type": "object"
+          }
+        },
+        "description": "Successful responses contain a newest-first list of valid archived trading dates plus archive coverage metadata. Use these dates before calling date-scoped tools; when include_market_series is true, responses may also contain compact market KPI rows for bulk scans. Error responses instead carry machine-readable error and hint fields.",
+        "title": "TradeDatesOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_market_overview",
+      "title": "获取单日涨停复盘",
+      "description": "获取某一个 A 股交易日的市场级涨停复盘事实（market-data）：涨停家数/炸板家数/封板率/连板家数/最高板位。需要某日情绪 KPI 或逐日对比时用它；要数字背后的个股名单用 get_limit_ladder，要单票自己的历史用 get_stock_limit_history，要题材结构用 list_theme_lifecycle。行为：只读免鉴权；数据通常在收盘后19:00前后定版（Asia/Shanghai）；date 留空时返回最近一个已定版交易日；显式传入无归档日期（含尚未定版当日/非交易日）返回含 hint 的 error 对象（有效日期见 list_trade_dates）。覆盖 2021-10 以来全部交易日。参数：date=YYYYMMDD 或 YYYY-MM-DD（如 20261209），留空=最新定版日。Get market-level limit-up review facts for ONE A-share trading day: limit-up count, broken-limit count, seal rate, consecutive-limit stock count, highest board height. Empty date returns the latest finalized trading day; an explicitly requested date with no archive (including the current day before finalization) returns an error object with a hint. Read-only, usually finalized around 19:00 Asia/Shanghai after market close, coverage since 2021-10. Taxonomy skill: market-data. 数据仅供研究参考，不构成投资建议。数据来源：KK资本（keiicapital.cn）A股涨停复盘工作台；收盘定版数据不改，归档自2021-10起连续1200+个交易日。Source: KK Capital (keiicapital.cn) A-share limit-up review archive, finalized after close.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "default": "",
+            "description": "Trading date in YYYYMMDD or YYYY-MM-DD; empty means latest finalized trading day / 交易日，留空=最新定版日",
+            "title": "Date",
+            "type": "string"
+          }
+        },
+        "title": "get_market_overviewArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "limit_up": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of stocks that closed sealed at limit-up.",
+            "title": "Limit Up"
+          },
+          "broken_limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of stocks that touched limit-up but failed to seal at close.",
+            "title": "Broken Limit"
+          },
+          "limit_down": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of stocks that closed at limit-down.",
+            "title": "Limit Down"
+          },
+          "lianban": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of stocks with at least two consecutive limit-ups.",
+            "title": "Lianban"
+          },
+          "max_board": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Highest consecutive-board count in the market that day.",
+            "title": "Max Board"
+          },
+          "seal_rate_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Percent of limit-up attempts still sealed at close.",
+            "title": "Seal Rate Pct"
+          },
+          "zhaban_rate_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Percent of limit-up attempts that broke before close.",
+            "title": "Zhaban Rate Pct"
+          },
+          "total_attempts": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Total limit-up attempts: sealed limit-ups plus broken limit-ups.",
+            "title": "Total Attempts"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Trading date in ISO 8601 format.",
+            "title": "Date"
+          },
+          "disclaimer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Research-use disclaimer; this data is not investment advice.",
+            "title": "Disclaimer"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Data source and product attribution.",
+            "title": "Source"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Machine-readable error when the request cannot be served.",
+            "title": "Error"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Actionable suggestion for correcting the request or choosing the next call.",
+            "title": "Hint"
+          }
+        },
+        "description": "Successful responses contain one finalized trading day's market breadth KPI: sealed limit-ups, broken limits, limit-downs, consecutive-board count, maximum board height, seal/break rates and total attempts. Counts are whole-market daily observations, not intraday realtime quotes; error responses carry error and hint fields.",
+        "title": "MarketOverviewOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_limit_ladder",
+      "title": "获取连板天梯",
+      "description": "获取某一个 A 股交易日的连板天梯：2 板及以上连板股票按板位分层，含股票代码/名称/连板数/涨停原因。需要当日领涨投机股、市场高度结构或最高板是谁时用它；只要市场级数字（不要个股名单）用 get_market_overview；追单票连板沿用 get_stock_limit_history。行为：只读免鉴权；收盘归档通常19:00前后定版（Asia/Shanghai）；date 留空=最新定版交易日；每板位名单条数有上限以保持报文小巧。参数：date=YYYYMMDD 或 YYYY-MM-DD；max_names_per_tier=每板位最多列几只（默认8，上限20）。Get the consecutive limit-up ladder for ONE A-share trading day: stocks with 2+ consecutive limit-ups grouped by board height, with code/name/streak/reason. Names per tier are capped (default 8, max 20) to keep the payload small; empty date means the latest finalized trading day. Read-only, no authentication, usually finalized around 19:00 Asia/Shanghai after market close. 数据仅供研究参考，不构成投资建议。数据来源：KK资本（keiicapital.cn）A股涨停复盘工作台；收盘定版数据不改，归档自2021-10起连续1200+个交易日。Source: KK Capital (keiicapital.cn) A-share limit-up review archive, finalized after close.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "default": "",
+            "description": "Trading date in YYYYMMDD or YYYY-MM-DD; empty means latest finalized trading day / 交易日，留空=最新定版日",
+            "title": "Date",
+            "type": "string"
+          },
+          "max_names_per_tier": {
+            "default": 8,
+            "description": "Use fewer names for a compact ladder or more names when member breadth matters / 要紧凑天梯少列代表股，要看成员宽度多列代表股",
+            "maximum": 20,
+            "minimum": 1,
+            "title": "Max Names Per Tier",
+            "type": "integer"
+          }
+        },
+        "title": "get_limit_ladderArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Trading date in ISO 8601 format.",
+            "title": "Date"
+          },
+          "tiers": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/LadderTierOutput"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Consecutive-board tiers ordered from highest board to lowest.",
+            "title": "Tiers"
+          },
+          "disclaimer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Research-use disclaimer; this data is not investment advice.",
+            "title": "Disclaimer"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Data source and product attribution.",
+            "title": "Source"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Machine-readable error when the request cannot be served.",
+            "title": "Error"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Actionable suggestion for correcting the request or choosing the next call.",
+            "title": "Hint"
+          }
+        },
+        "$defs": {
+          "IdentPartsOutput": {
+            "description": "Recognizability-score component breakdown.",
+            "properties": {
+              "board_contrib": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Recognizability contribution from consecutive-board height.",
+                "title": "Board Contrib"
+              },
+              "space_contrib": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Recognizability contribution from market-space rank.",
+                "title": "Space Contrib"
+              },
+              "lu20": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Count of limit-up events in the recent 20-trading-day input window.",
+                "title": "Lu20"
+              },
+              "lu20_contrib": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Recognizability contribution from recent limit-up frequency.",
+                "title": "Lu20 Contrib"
+              },
+              "fb20": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Count of reversal or anti-package events in the recent 20-trading-day input window.",
+                "title": "Fb20"
+              },
+              "fb20_contrib": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Recognizability contribution from reversal or anti-package events.",
+                "title": "Fb20 Contrib"
+              }
+            },
+            "title": "IdentPartsOutput",
+            "type": "object"
+          },
+          "LadderStockOutput": {
+            "description": "One stock in a consecutive-board ladder tier.",
+            "properties": {
+              "code": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Six-digit A-share stock code.",
+                "title": "Code"
+              },
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Stock display name.",
+                "title": "Name"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Archived limit-up reason text for the stock.",
+                "title": "Reason"
+              },
+              "ident": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "KK recognizability score for the stock on that trading day.",
+                "title": "Ident"
+              },
+              "ident_parts": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/IdentPartsOutput"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Component breakdown of the recognizability score."
+              }
+            },
+            "title": "LadderStockOutput",
+            "type": "object"
+          },
+          "LadderTierOutput": {
+            "description": "One consecutive-board tier and its member stocks.",
+            "properties": {
+              "board": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Consecutive-board count represented by this tier.",
+                "title": "Board"
+              },
+              "count": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Number of stocks in this board tier.",
+                "title": "Count"
+              },
+              "stocks": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/LadderStockOutput"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Member stocks in this tier, subject to the output cap.",
+                "title": "Stocks"
+              },
+              "truncated": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Legacy omitted-item count for this tier; same value as omitted_count.",
+                "title": "Truncated"
+              },
+              "omitted_count": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Number of items omitted because of the output cap.",
+                "title": "Omitted Count"
+              },
+              "member_list_note": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Explanation of member-list truncation or membership scope.",
+                "title": "Member List Note"
+              }
+            },
+            "title": "LadderTierOutput",
+            "type": "object"
+          }
+        },
+        "description": "Successful responses contain one finalized trading day's consecutive-board ladder: tiers ordered from highest board to lowest, each with member count, capped member stocks, omission counts and recognizability inputs. First-board-only stocks are excluded; error responses carry error and hint fields.",
+        "title": "LimitLadderOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_stock_limit_history",
+      "title": "获取单票2021-10以来涨停档案",
+      "description": "按 6 位代码获取一只 A 股的涨停档案（market-data）：明细只含收盘涨停事件（不含炸板/跌停），默认返回近120个归档交易日，days最大1500；同时输出2021-10以来总次数、最高连板、首末次日期。回答「这票那些天为什么涨停」「最多连过几板」「投机履历如何」用它——单票涨停档案是本服务最深的数据面，公开 MCP 来源里没有第二家。市场级每日 KPI 用 get_market_overview，题材归属用 list_theme_lifecycle。行为：只读免鉴权；档案由定版日归档批处理重建，完整性以输出 archive_asof 字段为准；代码错误或不存在返回 error 对象而不是异常。参数：code=6位数字字符串（如 '002578'）；days=回溯窗口（按归档交易日计，默认120，最小10，最大1500）。Get ONE A-share stock's limit-up archive by 6-digit code: details default to the latest 120 archived trading days (days min 10, max 1500), while summary fields cover total count, peak streak and first/latest dates since 2021-10. Read-only, no authentication. Taxonomy skill: market-data. 数据仅供研究参考，不构成投资建议。数据来源：KK资本（keiicapital.cn）A股涨停复盘工作台；收盘定版数据不改，归档自2021-10起连续1200+个交易日。Source: KK Capital (keiicapital.cn) A-share limit-up review archive, finalized after close.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "description": "Six-digit A-share stock code, for example 002578 / 6位A股代码",
+            "title": "Code",
+            "type": "string"
+          },
+          "days": {
+            "default": 120,
+            "description": "Use a shorter window for recent speculative history or a deeper window for multi-year archive scans / 看近期投机履历用短窗口，查多年归档用深窗口",
+            "maximum": 1500,
+            "minimum": 10,
+            "title": "Days",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "get_stock_limit_historyArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Normalized six-digit A-share stock code.",
+            "title": "Code"
+          },
+          "window_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Requested lookback window length in archived trading days.",
+            "title": "Window Days"
+          },
+          "window_meaning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Precise interpretation of the lookback window.",
+            "title": "Window Meaning"
+          },
+          "limit_events": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/StockLimitEventOutput"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Limit-up events inside the selected window, newest first.",
+            "title": "Limit Events"
+          },
+          "event_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of limit-up events inside the selected window.",
+            "title": "Event Count"
+          },
+          "peak_streak_in_window": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Highest consecutive-board count inside the selected window.",
+            "title": "Peak Streak In Window"
+          },
+          "archive_scope": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Exact historical coverage boundary of the archive.",
+            "title": "Archive Scope"
+          },
+          "archive_asof": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Latest trading date covered by the underlying archive.",
+            "title": "Archive Asof"
+          },
+          "archive_generated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Archive generation timestamp as stored by the data pipeline.",
+            "title": "Archive Generated At"
+          },
+          "archive_generated_at_iso": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Archive generation timestamp in ISO 8601 format.",
+            "title": "Archive Generated At Iso"
+          },
+          "timezone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Timezone used for archive dates and generation times.",
+            "title": "Timezone"
+          },
+          "total_events_since_2021_10": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Total archived limit-up events for this stock since October 2021.",
+            "title": "Total Events Since 2021 10"
+          },
+          "first_archive_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "First archived limit-up date for this stock since October 2021.",
+            "title": "First Archive Date"
+          },
+          "latest_archive_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Most recent archived limit-up date for this stock.",
+            "title": "Latest Archive Date"
+          },
+          "max_streak_since_2021_10": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Highest consecutive-board count for this stock since October 2021.",
+            "title": "Max Streak Since 2021 10"
+          },
+          "longest_gap_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Longest gap in calendar days between archived limit-up events.",
+            "title": "Longest Gap Days"
+          },
+          "lu20": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Count of limit-up events in the recent 20-trading-day input window.",
+            "title": "Lu20"
+          },
+          "fb20": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Count of reversal or anti-package events in the recent 20-trading-day input window.",
+            "title": "Fb20"
+          },
+          "ident_inputs_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Formula note for the recognizability inputs.",
+            "title": "Ident Inputs Note"
+          },
+          "events_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Caveat explaining event inclusion or exclusion semantics.",
+            "title": "Events Note"
+          },
+          "disclaimer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Research-use disclaimer; this data is not investment advice.",
+            "title": "Disclaimer"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Data source and product attribution.",
+            "title": "Source"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Machine-readable error when the request cannot be served.",
+            "title": "Error"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Actionable suggestion for correcting the request or choosing the next call.",
+            "title": "Hint"
+          }
+        },
+        "$defs": {
+          "StockLimitEventOutput": {
+            "description": "One archived limit-up event for a stock.",
+            "properties": {
+              "date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Trading date in ISO 8601 format.",
+                "title": "Date"
+              },
+              "streak_days": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Consecutive limit-up count for that event day.",
+                "title": "Streak Days"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Archived event status, such as limit_up or broken_limit.",
+                "title": "Status"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Archived limit-up reason text for that event.",
+                "title": "Reason"
+              }
+            },
+            "title": "StockLimitEventOutput",
+            "type": "object"
+          }
+        },
+        "description": "Successful responses contain one stock's archived limit-up events inside the requested trading-day window plus all-time coverage statistics since October 2021, archive freshness, peak streak and recognizability inputs. Window counts and all-time totals are distinct fields; error responses carry error and hint fields.",
+        "title": "StockLimitHistoryOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_theme_lifecycle",
+      "title": "列出题材生命周期阶段",
+      "description": "列出活跃 A 股题材及其生命周期阶段：每个题材的当前阶段（前置混沌/试爆/确认/主升/见顶/退潮/真空交接）、最新定版日涨停成员数、峰值与龙头。默认返回前15个活跃题材，输出带theme_total/truncated；需要完整名单可把max_themes调到100。需要投机结构地图——哪些题材在升温/降温——而不是个股时用它；要某日天梯个股用 get_limit_ladder，要市场级 KPI 用 get_market_overview。行为：只读免鉴权；只含收盘定版归档、不混入盘中快照；题材由定版归档中的涨停原因词归集，阶段标签是成员数曲线启发的启发式分类，不是预测。参数：days=分析窗口天数（默认10，范围5-30）；max_themes=最多返回题材数（默认15，上限100）。List active A-share market themes with lifecycle stage, member counts, peak and leader stock — the structural map of speculation. days is clamped to 5-30 (default 10). Default returns the top 15; max_themes can be raised to 100 and truncation fields disclose omissions. Read-only, no authentication. 数据仅供研究参考，不构成投资建议。数据来源：KK资本（keiicapital.cn）A股涨停复盘工作台；收盘定版数据不改，归档自2021-10起连续1200+个交易日。Source: KK Capital (keiicapital.cn) A-share limit-up review archive, finalized after close.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "default": 10,
+            "description": "Shorter windows emphasize the current stage; longer windows smooth lifecycle context / 短窗口更强调当前阶段，长窗口平滑生命周期背景",
+            "maximum": 30,
+            "minimum": 5,
+            "title": "Days",
+            "type": "integer"
+          },
+          "max_themes": {
+            "default": 15,
+            "description": "Use fewer rows for a compact leaderboard or more rows for broader theme coverage / 要紧凑榜单少返回题材，要广泛覆盖多返回题材",
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Max Themes",
+            "type": "integer"
+          }
+        },
+        "title": "list_theme_lifecycleArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "window_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Length of the analyzed trading-day window.",
+            "title": "Window Days"
+          },
+          "window_start": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "First trading date in the analyzed window, in ISO 8601 format.",
+            "title": "Window Start"
+          },
+          "window_end": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Last trading date in the analyzed window, in ISO 8601 format.",
+            "title": "Window End"
+          },
+          "data_asof": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Latest archived trading date used by the response.",
+            "title": "Data Asof"
+          },
+          "data_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Data freshness state for the analyzed window.",
+            "title": "Data Status"
+          },
+          "data_status_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Human-readable explanation of data freshness or finalization state.",
+            "title": "Data Status Note"
+          },
+          "max_themes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Maximum number of themes requested or applied as the output cap.",
+            "title": "Max Themes"
+          },
+          "theme_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Total number of themes before truncation.",
+            "title": "Theme Total"
+          },
+          "returned_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of themes returned in this response.",
+            "title": "Returned Count"
+          },
+          "truncated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Whether the returned collection was truncated by the output cap.",
+            "title": "Truncated"
+          },
+          "omitted_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of items omitted because of the output cap.",
+            "title": "Omitted Count"
+          },
+          "themes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/ThemeLifecycleItemOutput"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Theme lifecycle rows returned for the selected window.",
+            "title": "Themes"
+          },
+          "stage_legend": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Ordered meaning of the lifecycle stage names.",
+            "title": "Stage Legend"
+          },
+          "disclaimer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Research-use disclaimer; this data is not investment advice.",
+            "title": "Disclaimer"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Data source and product attribution.",
+            "title": "Source"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Machine-readable error when the request cannot be served.",
+            "title": "Error"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Actionable suggestion for correcting the request or choosing the next call.",
+            "title": "Hint"
+          }
+        },
+        "$defs": {
+          "ThemeLeaderOutput": {
+            "description": "Leading stock inside a theme.",
+            "properties": {
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Leading stock display name.",
+                "title": "Name"
+              },
+              "board": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Consecutive-board count of the leading stock.",
+                "title": "Board"
+              }
+            },
+            "title": "ThemeLeaderOutput",
+            "type": "object"
+          },
+          "ThemeLifecycleItemOutput": {
+            "description": "Lifecycle state for one theme.",
+            "properties": {
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Theme name.",
+                "title": "Name"
+              },
+              "stage": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Canonical lifecycle stage for the theme.",
+                "title": "Stage"
+              },
+              "count_today": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Number of theme member stocks in the latest day observation.",
+                "title": "Count Today"
+              },
+              "peak": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Peak consecutive-board count observed inside the theme window.",
+                "title": "Peak"
+              },
+              "leader": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/ThemeLeaderOutput"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Leading stock and board height for the theme."
+              }
+            },
+            "title": "ThemeLifecycleItemOutput",
+            "type": "object"
+          }
+        },
+        "description": "Successful responses contain multi-day theme lifecycle rows for a close-archive window: window bounds, data freshness, stage legend, total versus returned theme counts, truncation metadata, and per-theme stage/member/leader observations. Intraday snapshots are excluded; error responses carry error and hint fields.",
+        "title": "ThemeLifecycleOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_promotion_rate",
+      "title": "获取板位晋级率统计",
+      "description": "获取 A 股连板晋级率统计（market-data）：N 板股票次日成功晋级 N+1 板的历史比例，含窗口期样本数/晋级数/晋级率+全史基线对照+置信标注。回答「一进二晋级率多少」「三板之后还能不能板」这类情绪温度问题用它——这是 AI 搜索最爱引用的独家统计切面；要单日市场 KPI 用 get_market_overview，要当日个股天梯用 get_limit_ladder。行为：只读免鉴权；统计自 2021-10 起 1200+ 交易日归档逐日滚动批算，收盘定版不改；样本量<30 会在 confidence_note 标低置信（高板位天然样本稀，报数不报谎）。参数：board_level=板位N（1=首板进二板，默认1，上限12）；lookback_days=窗口交易日数（默认60，范围5-250）。Get historical promotion-rate statistics for A-share consecutive limit-up stocks: the ratio of N-board stocks that reached N+1 on the next trading session, with sample counts and all-time baseline. Parameters: board_level N (default 1, max 12), lookback_days trading-day window (default 60, clamped to 5-250). Read-only, no authentication. Taxonomy skill: market-data. 数据仅供研究参考，不构成投资建议。数据来源：KK资本（keiicapital.cn）A股涨停复盘工作台；收盘定版数据不改，归档自2021-10起连续1200+个交易日。Source: KK Capital (keiicapital.cn) A-share limit-up review archive, finalized after close.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "board_level": {
+            "default": 1,
+            "description": "Board level N; 1 means first-board to second-board promotion / 板位N，1表示一进二",
+            "maximum": 12,
+            "minimum": 1,
+            "title": "Board Level",
+            "type": "integer"
+          },
+          "lookback_days": {
+            "default": 60,
+            "description": "Shorter windows emphasize the current regime; longer windows give more stable historical statistics / 短窗口更贴近当前情绪，长窗口历史统计更稳",
+            "maximum": 250,
+            "minimum": 5,
+            "title": "Lookback Days",
+            "type": "integer"
+          }
+        },
+        "title": "get_promotion_rateArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "board_level": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Board level being measured; 1 means first-board to second-board promotion.",
+            "title": "Board Level"
+          },
+          "lookback_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Requested trading-day lookback window length.",
+            "title": "Lookback Days"
+          },
+          "days_with_data": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of trading days in the window that had eligible data.",
+            "title": "Days With Data"
+          },
+          "window": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/PromotionWindowOutput"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Aggregate promotion statistics for the selected window."
+          },
+          "all_time_baseline": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/PromotionBaselineOutput"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "All-time baseline promotion statistics."
+          },
+          "delta_pp_vs_baseline": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Window minus baseline rate, expressed in percentage points.",
+            "title": "Delta Pp Vs Baseline"
+          },
+          "latest_day": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/PromotionLatestDayOutput"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Most recent dated promotion-rate observation."
+          },
+          "latest_rate_percentile_120d": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Percentile rank of the latest rate across the recent 120 trading days.",
+            "title": "Latest Rate Percentile 120D"
+          },
+          "percentile_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Explanation of the percentile calculation and sample window.",
+            "title": "Percentile Note"
+          },
+          "confidence_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Sample-size or reliability caveat for interpreting the rate.",
+            "title": "Confidence Note"
+          },
+          "method_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Methodology note describing how promotion is measured.",
+            "title": "Method Note"
+          },
+          "data_until": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Latest trading date with data in YYYYMMDD format.",
+            "title": "Data Until"
+          },
+          "data_until_iso": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Latest trading date with data in ISO 8601 format.",
+            "title": "Data Until Iso"
+          },
+          "disclaimer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Research-use disclaimer; this data is not investment advice.",
+            "title": "Disclaimer"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Data source and product attribution.",
+            "title": "Source"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Machine-readable error when the request cannot be served.",
+            "title": "Error"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Actionable suggestion for correcting the request or choosing the next call.",
+            "title": "Hint"
+          }
+        },
+        "$defs": {
+          "PromotionBaselineOutput": {
+            "description": "All-time promotion-rate baseline aggregate.",
+            "properties": {
+              "sample": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Number of eligible stock-day observations in the all-time baseline.",
+                "title": "Sample"
+              },
+              "rate_pct": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "All-time baseline promotion rate in percent.",
+                "title": "Rate Pct"
+              }
+            },
+            "title": "PromotionBaselineOutput",
+            "type": "object"
+          },
+          "PromotionLatestDayOutput": {
+            "description": "Latest dated promotion-rate observation.",
+            "properties": {
+              "date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Latest trading date in YYYYMMDD format.",
+                "title": "Date"
+              },
+              "date_iso": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Latest trading date in ISO 8601 format.",
+                "title": "Date Iso"
+              },
+              "rate_pct": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Promotion rate in percent on the latest day.",
+                "title": "Rate Pct"
+              }
+            },
+            "title": "PromotionLatestDayOutput",
+            "type": "object"
+          },
+          "PromotionWindowOutput": {
+            "description": "Promotion-rate aggregate for the selected window.",
+            "properties": {
+              "sample": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Number of eligible stock-day observations in the window.",
+                "title": "Sample"
+              },
+              "promoted": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Number of observations that advanced to the next board level.",
+                "title": "Promoted"
+              },
+              "rate_pct": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Promotion rate in percent for the window.",
+                "title": "Rate Pct"
+              }
+            },
+            "title": "PromotionWindowOutput",
+            "type": "object"
+          }
+        },
+        "description": "Successful responses contain historical board-promotion statistics for the selected board level and lookback window: sample and promoted counts, window rate, all-time baseline, percentage-point delta, latest-day observation, percentile context, confidence and methodology notes. Low-sample caveats are explicit; error responses carry error and hint fields.",
+        "title": "PromotionRateOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_theme_clusters",
+      "title": "获取题材归簇梯队",
+      "description": "获取某一个 A 股交易日涨停股的题材归簇梯队：涨停原因主驱动词单簇归属，簇按成员数排梯队，含每簇成员名单/最高板位/代表个股。回答「今天什么题材最热」「XX题材有哪些涨停股」用它；要题材跨日生命周期阶段用 list_theme_lifecycle，要连板高度结构用 get_limit_ladder。行为：只读免鉴权；归簇为 reason-only 近似口径（涨停原因主驱动词单簇归属，不含连板票昨日主簇粘性/概念底表降级/人工覆盖——与站内梯队页完整口径有差异，精确梯队归因以 KK资本 站内页面为准）；date 留空=最新定版交易日。参数：date=YYYYMMDD 或 YYYY-MM-DD；max_clusters=最多返回几簇（默认12，有效范围3-30）。Get theme clusters of limit-up stocks for ONE A-share trading day: stocks grouped by their primary driving theme, ranked by member count. This is a reason-only approximation: it excludes prior-day sticky attribution, concept-table fallback and manual overrides; use KK Capital site pages for exact attribution. Empty date means the latest finalized trading day. max_clusters is clamped to 3-30 (default 12). Read-only, no authentication. 数据仅供研究参考，不构成投资建议。数据来源：KK资本（keiicapital.cn）A股涨停复盘工作台；收盘定版数据不改，归档自2021-10起连续1200+个交易日。Source: KK Capital (keiicapital.cn) A-share limit-up review archive, finalized after close.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "default": "",
+            "description": "Trading date in YYYYMMDD or YYYY-MM-DD; empty means latest finalized trading day / 交易日，留空=最新定版日",
+            "title": "Date",
+            "type": "string"
+          },
+          "max_clusters": {
+            "default": 12,
+            "description": "Use fewer clusters for a compact heat map or more clusters for broader coverage / 要紧凑热度图少返回题材簇，要广泛覆盖多返回题材簇",
+            "maximum": 30,
+            "minimum": 3,
+            "title": "Max Clusters",
+            "type": "integer"
+          }
+        },
+        "title": "get_theme_clustersArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Trading date in ISO 8601 format.",
+            "title": "Date"
+          },
+          "cluster_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of clusters returned in this response.",
+            "title": "Cluster Count"
+          },
+          "returned_cluster_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of clusters returned in this response.",
+            "title": "Returned Cluster Count"
+          },
+          "total_cluster_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Total number of clusters before truncation.",
+            "title": "Total Cluster Count"
+          },
+          "max_clusters": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Maximum number of clusters requested or applied as the output cap.",
+            "title": "Max Clusters"
+          },
+          "truncated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Whether the returned collection was truncated by the output cap.",
+            "title": "Truncated"
+          },
+          "omitted_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of items omitted because of the output cap.",
+            "title": "Omitted Count"
+          },
+          "clusters": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/ThemeClusterOutput"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Theme clusters returned for the selected trading day.",
+            "title": "Clusters"
+          },
+          "cluster_method": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Attribution method used to assign stocks to clusters.",
+            "title": "Cluster Method"
+          },
+          "disclaimer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Research-use disclaimer; this data is not investment advice.",
+            "title": "Disclaimer"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Data source and product attribution.",
+            "title": "Source"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Machine-readable error when the request cannot be served.",
+            "title": "Error"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Actionable suggestion for correcting the request or choosing the next call.",
+            "title": "Hint"
+          }
+        },
+        "$defs": {
+          "ThemeClusterMemberOutput": {
+            "description": "One member stock in a theme cluster.",
+            "properties": {
+              "code": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Six-digit A-share stock code.",
+                "title": "Code"
+              },
+              "name": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Stock display name.",
+                "title": "Name"
+              },
+              "streak_days": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Consecutive limit-up count for the member stock.",
+                "title": "Streak Days"
+              }
+            },
+            "title": "ThemeClusterMemberOutput",
+            "type": "object"
+          },
+          "ThemeClusterOutput": {
+            "description": "One theme cluster and its leading members.",
+            "properties": {
+              "theme": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Theme or cluster name.",
+                "title": "Theme"
+              },
+              "member_count": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Number of member stocks in the cluster.",
+                "title": "Member Count"
+              },
+              "max_streak": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Highest consecutive-board count among cluster members.",
+                "title": "Max Streak"
+              },
+              "members": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "$ref": "#/$defs/ThemeClusterMemberOutput"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Leading member stocks in the cluster, subject to the output cap.",
+                "title": "Members"
+              },
+              "member_list_note": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Explanation of member-list truncation or membership scope.",
+                "title": "Member List Note"
+              }
+            },
+            "title": "ThemeClusterOutput",
+            "type": "object"
+          }
+        },
+        "description": "Successful responses contain one finalized trading day's limit-up stocks grouped by primary driving theme. Clusters are ranked by member count and include total versus returned cluster counts, truncation metadata, leading members and the approximation caveat. Exact full-site attribution may differ; error responses carry error and hint fields.",
+        "title": "ThemeClustersOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "version": "0.2.0",
+  "tags": [
+    "a-share",
+    "china-stocks",
+    "market-data",
+    "finance",
+    "limit-up",
+    "trading-research"
+  ],
+  "localizations": [
+    {
+      "locale": "zh-CN",
+      "name": "KK资本A股涨停复盘",
+      "description": "免费、免key、只读的A股涨停复盘数据：市场KPI、连板梯队、晋级率、题材生命周期、题材簇和单票涨停履历。历史研究数据，不构成投资建议。",
+      "summary": "免费免key的A股涨停复盘历史研究数据。",
+      "tags": [
+        "A股",
+        "涨停复盘",
+        "市场数据",
+        "连板",
+        "晋级率",
+        "题材研究"
+      ]
+    }
+  ]
+}

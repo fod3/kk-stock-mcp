@@ -19,6 +19,7 @@ REQUIRED_JSON = [
     "gemini-extension.json",
     "kimi.plugin.json",
     ".qoder-plugin/plugin.json",
+    "lhm.plugin.json",
 ]
 
 
@@ -48,11 +49,19 @@ def main() -> None:
         fail("Open Agent Plugins mcp.json must use streamable-http")
     if docs[".mcp.json"]["mcpServers"]["kk-stock"].get("type") != "http":
         fail("Claude-compatible .mcp.json must use http")
-    for rel in ("plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json", ".qoder-plugin/plugin.json"):
+    for rel in ("plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json", ".qoder-plugin/plugin.json", "lhm.plugin.json"):
         if docs[rel].get("version") != docs["server.json"].get("version"):
             fail(f"version drift in {rel}")
         if not docs[rel].get("description"):
             fail(f"missing description in {rel}")
+    if docs["lhm.plugin.json"].get("identifier") != "fod3-kk-stock-mcp":
+        fail("LobeHub identifier drifted")
+    if docs["lhm.plugin.json"].get("cloudEndpoint") != "https://keiicapital.cn/mcp":
+        fail("LobeHub cloudEndpoint drifted")
+    if len(docs["lhm.plugin.json"].get("tools", [])) != 7:
+        fail("LobeHub manifest must expose exactly 7 tools")
+    if len(docs["lhm.plugin.json"].get("prompts", [])) != 4:
+        fail("LobeHub manifest must expose exactly 4 prompts")
     skill = ROOT / "skills" / "kk-stock-mcp" / "SKILL.md"
     if not skill.exists():
         fail("missing skills/kk-stock-mcp/SKILL.md")
