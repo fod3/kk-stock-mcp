@@ -1,5 +1,6 @@
 # kk-stock-mcp — A股涨停复盘 MCP
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/fod3/kk-stock-mcp)
 [![backskills tracked](https://www.backskills.ai/badge/gh%3Afod3%2Fkk-stock-mcp%2FSKILL.md.svg)](https://www.backskills.ai/skill?id=gh%3Afod3%2Fkk-stock-mcp%2FSKILL.md)
 [![Manufact MCP quality score](https://manufact.com/api/og/checklist/badge?slug=kk-capital)](https://manufact.com/leaderboard/kk-capital)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-fod3-kk-stock-mcp-fe1ffffa/badge.svg)](https://www.tensorblock.co/mcp/servers/github-fod3-kk-stock-mcp-fe1ffffa)
