@@ -42,7 +42,10 @@
         "brandColor": "#126347",
         "brandColorDark": "#72D4B0",
         "composerIcon": "./assets/logo-400.png",
-        "logo": "./assets/logo-400.png"
+        "logo": "./assets/logo-400.png",
+        "screenshots": [
+          "./assets/demo-jsonrpc.png"
+        ]
       },
       "onboardingSkill": "./skills/kk-stock-mcp/SKILL.md",
       "review": {

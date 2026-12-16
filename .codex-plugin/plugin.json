@@ -26,7 +26,8 @@
     "developerName": "KK Capital",
     "category": "Finance",
     "capabilities": [
-      "Read"
+      "Read market data",
+      "Historical research"
     ],
     "websiteURL": "https://keiicapital.cn/en/mcp-server",
     "supportURL": "https://github.com/fod3/kk-stock-mcp/issues",
@@ -38,7 +39,10 @@
     ],
     "composerIcon": "./assets/logo-400.png",
     "logo": "./assets/logo-400.png",
-    "screenshots": [],
-    "brandColor": "#126347"
+    "screenshots": [
+      "./assets/demo-jsonrpc.png"
+    ],
+    "brandColor": "#126347",
+    "termsOfServiceURL": "https://keiicapital.cn/terms"
   }
 }
