@@ -82,6 +82,8 @@ gemini extensions install https://github.com/fod3/kk-stock-mcp
 https://keiicapital.cn/mcp
 ```
 
+ChatGPT Business/Enterprise/Edu（网页版，需 workspace admin/owner 或授权成员）：Plugins → + → Add custom MCP server → public endpoint 填上面的 URL → Authentication 选 none。官方步骤：[Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)。
+
 通用 JSON（客户端若要求显式 type）：
 
 ```json
