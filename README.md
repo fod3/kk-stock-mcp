@@ -87,6 +87,22 @@ npx skills add fod3/kk-stock-mcp
 gemini extensions install https://github.com/fod3/kk-stock-mcp
 ```
 
+### Kimi Code / Kimi Work plugin
+
+仓库根部已带原生 `kimi.plugin.json`；Kimi Code CLI 2.10.1 本地实测可安装插件，MCP 状态为 connected / 7 tools。CLI 中安装：
+
+```text
+/plugins install https://github.com/fod3/kk-stock-mcp/tree/main
+```
+
+Kimi Work 桌面端也可以用内置 Plugin Builder 导入本仓库：在会话输入 `/` 调用 Plugin Builder，或点击插件市场的「Custom plugin」，发送：
+
+```text
+请把仓库 https://github.com/fod3/kk-stock-mcp/tree/main 导入并转换成我的个人插件，注册到 Plugins → Personal。
+```
+
+生成后在 Plugins → Personal 点 `+` 安装。个人插件导入不等于官方市场上架；官方市场发布仍需在插件详情页申请并通过 Kimi 审核。
+
 ### 方式一 — 远程 streamable-http（推荐 / no install）
 
 支持远程 MCP 的客户端直接填：
