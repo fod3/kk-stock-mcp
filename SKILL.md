@@ -1,6 +1,6 @@
 ---
 name: kk-stock-mcp
-description: Query KK Capital's free read-only China A-share limit-up review MCP for daily market KPI, consecutive-board ladders, promotion rates, theme lifecycle, and per-stock limit-up history. Use when the user asks about A股涨停复盘, 连板天梯, 一进二/晋级率, 题材生命周期, 龙虎榜 context, or a Chinese stock's limit-up history.
+description: Query KK Capital's free read-only China A-share market-data MCP for daily market KPI, consecutive-board ladders, promotion rates, theme lifecycle, and per-stock limit-up history. Use when the user asks about A股涨停复盘, 连板天梯, 一进二/晋级率, 题材生命周期, 龙虎榜 context, or a Chinese stock's limit-up history.
 license: MIT
 ---
 
