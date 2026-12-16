@@ -125,6 +125,15 @@ cline mcp add kk-stock https://keiicapital.cn/mcp --transport http --yes
 
 轻量 Agent / Lightweight agents：直接 POST JSON-RPC 到 `https://keiicapital.cn/mcp`，请求头 `Accept: application/json`；服务端无状态，不要求接力 session id。
 
+10 秒验证 / 10-second proof：
+
+```bash
+curl -s https://keiicapital.cn/mcp \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_trade_dates","arguments":{"limit":3}}}'
+```
+
 ### 方式二 — stdio 本地桥（给只支持 stdio 的客户端）
 
 ```json
