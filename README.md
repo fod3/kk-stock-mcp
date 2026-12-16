@@ -114,6 +114,17 @@ qwen extensions install fod3/kk-stock-mcp:kk-stock-mcp
 
 安装后重启 Qwen Code，用 `/mcp` 查看连接状态。仓库使用当前发布的 Agent Plugins 1.1.0 manifest；1.1.0 允许 server-level `extensions`，避免 Qwen/Codex 类客户端把含 OpenAI auth metadata 的 MCP server 整条丢弃。
 
+### Qoder CLI plugin
+
+Qoder CLI 1.1.114 实测：仓库可通过 GitHub marketplace 安装，`plugins validate` 识别 1 个 MCP server，插件安装成功并启用。命令：
+
+```bash
+qodercli plugins marketplace add fod3/kk-stock-mcp
+qodercli plugins install kk-stock-mcp@kk-stock-mcp-marketplace
+```
+
+安装后在交互会话用 `/mcp` 查看连接状态；Qoder 交互运行需要登录 Qoder 账号。
+
 ### 方式一 — 远程 streamable-http（推荐 / no install）
 
 支持远程 MCP 的客户端直接填：

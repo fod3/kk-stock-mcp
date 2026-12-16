@@ -49,6 +49,17 @@ qwen extensions install fod3/kk-stock-mcp:kk-stock-mcp
 
 Qwen Code 0.30.3 verified that the installed extension exposes the `kk-stock` MCP server. Restart Qwen Code and inspect `/mcp`.
 
+## Qoder CLI plugin
+
+If the client is Qoder CLI, add the repository marketplace and install the plugin:
+
+```bash
+qodercli plugins marketplace add fod3/kk-stock-mcp
+qodercli plugins install kk-stock-mcp@kk-stock-mcp-marketplace
+```
+
+Qoder CLI 1.1.114 validated the plugin as having one MCP server and installed/enabled it successfully. Interactive use requires a Qoder account.
+
 ## Verify after configuration
 
 1. List tools. Exactly 7 tools should be available.
