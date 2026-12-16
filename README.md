@@ -75,6 +75,8 @@ npx skills add fod3/kk-stock-mcp
 
 仓库根部的 `SKILL.md` 会给兼容 Agent 装入工具选择、有效交易日 workflow、统计口径保留与合规措辞；`llms-install.md` 是给 Cline/Cursor 等安装型 Agent 的最短远程配置说明。MCP 端点本身仍需按下文配置。
 
+托管端点还直接暴露 4 个 server-native MCP prompts：`daily_limit_up_review`、`first_second_baseline_check`、`theme_rotation_compare`、`stock_limit_up_pedigree`。支持 prompts 的客户端无需额外安装 skill，也能从 MCP 菜单里选择对应复盘工作流。
+
 ### Gemini CLI extension
 
 仓库根部已带 `gemini-extension.json`，可一条命令装入 Gemini CLI：
