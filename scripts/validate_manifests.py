@@ -18,6 +18,7 @@ REQUIRED_JSON = [
     ".codex-plugin/plugin.json",
     "gemini-extension.json",
     "kimi.plugin.json",
+    ".qoder-plugin/plugin.json",
 ]
 
 
@@ -47,7 +48,7 @@ def main() -> None:
         fail("Open Agent Plugins mcp.json must use streamable-http")
     if docs[".mcp.json"]["mcpServers"]["kk-stock"].get("type") != "http":
         fail("Claude-compatible .mcp.json must use http")
-    for rel in ("plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json"):
+    for rel in ("plugin.json", ".claude-plugin/plugin.json", ".codex-plugin/plugin.json", ".qoder-plugin/plugin.json"):
         if docs[rel].get("version") != docs["server.json"].get("version"):
             fail(f"version drift in {rel}")
         if not docs[rel].get("description"):

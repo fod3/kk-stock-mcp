@@ -1,0 +1,25 @@
+{
+  "name": "kk-stock-mcp",
+  "version": "0.2.0",
+  "displayName": "KK Capital A-share Review",
+  "description": "免费、免key、只读的A股涨停复盘数据插件：市场KPI、连板梯队、晋级率、题材生命周期、题材簇和单票涨停履历。Free read-only China A-share limit-up review data for agents. Historical research data only; not investment advice.",
+  "author": {
+    "name": "KK Capital",
+    "url": "https://keiicapital.cn"
+  },
+  "homepage": "https://keiicapital.cn/mcp-server",
+  "repository": "https://github.com/fod3/kk-stock-mcp",
+  "license": "MIT",
+  "keywords": [
+    "a-share",
+    "china-stocks",
+    "limit-up",
+    "market-data",
+    "mcp",
+    "trading-research",
+    "涨停复盘",
+    "连板",
+    "晋级率"
+  ],
+  "mcpServers": "./.mcp.json"
+}
