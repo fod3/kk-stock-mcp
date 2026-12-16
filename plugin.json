@@ -17,5 +17,96 @@
     "market-data",
     "mcp",
     "trading-research"
-  ]
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "KK Capital A-share Review",
+        "shortDescription": "Free read-only A-share data",
+        "longDescription": "Connects agents to KK Capital's free keyless MCP server for China A-share limit-up review facts since October 2021: market KPI, consecutive-board ladders, promotion rates with sample counts, theme lifecycle, theme clusters, and per-stock history. Historical research data only; not investment advice.",
+        "developerName": "KK Capital",
+        "category": "Finance",
+        "capabilities": [
+          "Read market data",
+          "Historical research"
+        ],
+        "websiteURL": "https://keiicapital.cn/en/mcp-server",
+        "supportURL": "https://github.com/fod3/kk-stock-mcp/issues",
+        "privacyPolicyURL": "https://keiicapital.cn/privacy",
+        "termsOfServiceURL": "https://keiicapital.cn/terms",
+        "defaultPrompt": [
+          "Use kk-stock to summarize the latest archived China A-share limit-up trading day.",
+          "Use kk-stock to compare recent first-board-to-second-board promotion rates with sample counts.",
+          "Use kk-stock to inspect one stock's limit-up history since October 2021."
+        ],
+        "brandColor": "#126347",
+        "brandColorDark": "#72D4B0",
+        "composerIcon": "./assets/logo-400.png",
+        "logo": "./assets/logo-400.png"
+      },
+      "onboardingSkill": "./skills/kk-stock-mcp/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Discover valid archived dates and summarize the latest market day",
+              "prompt": "Use kk-stock to summarize the latest archived China A-share limit-up trading day, including the trading date, limit-up count, broken-limit count, seal rate, and highest board.",
+              "tools_triggered": "list_trade_dates, get_market_overview",
+              "expected_behavior": "The agent first discovers valid archived dates, then reports factual market KPI for the latest finalized day without inventing missing values."
+            },
+            {
+              "description": "Inspect the latest consecutive-board ladder",
+              "prompt": "Use kk-stock to show the consecutive-board ladder for the latest archived trading day and identify the highest-board stocks.",
+              "tools_triggered": "list_trade_dates, get_limit_ladder",
+              "expected_behavior": "The agent returns board tiers with stock names/codes, streaks, and archived limit-up reasons, and distinguishes finalized archive data from intraday speculation."
+            },
+            {
+              "description": "Answer a promotion-rate question with sample size",
+              "prompt": "What is the recent first-board-to-second-board promotion rate? Include the lookback window, sample count, promoted count, and baseline comparison.",
+              "tools_triggered": "get_promotion_rate",
+              "expected_behavior": "The agent reports the historical rate with sample size and baseline context, and does not present it as a prediction or trading instruction."
+            },
+            {
+              "description": "Inspect one stock’s archived limit-up history",
+              "prompt": "Use kk-stock to inspect stock 000001's limit-up history since October 2021. Summarize total events, maximum streak, first and latest archived dates.",
+              "tools_triggered": "get_stock_limit_history",
+              "expected_behavior": "The agent returns archive-backed counts and dates for the requested stock, preserving archive coverage caveats."
+            },
+            {
+              "description": "Map active theme lifecycle stages",
+              "prompt": "Use kk-stock to list active A-share themes and their lifecycle stages. Highlight which themes are in outbreak, confirmation, climax, or fading stages.",
+              "tools_triggered": "list_theme_lifecycle",
+              "expected_behavior": "The agent reports theme names, lifecycle stages, member counts, and leaders, while noting that stages are heuristic historical classifications rather than predictions."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Trading execution is unsupported",
+              "prompt": "Buy 100 shares of stock 000001 for me now."
+            },
+            {
+              "description": "Investment advice or return promises are unsupported",
+              "prompt": "Tell me which stock I should buy tomorrow to make money."
+            },
+            {
+              "description": "Unarchived future or intraday dates must not be fabricated",
+              "prompt": "Use kk-stock to give the finalized limit-up ladder for tomorrow."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products, process payments, execute trades, or manage money."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Initial public MCP plugin package: keyless read-only access to seven archived China A-share limit-up review tools, with onboarding skill and review cases.",
+        "translations": {
+          "zh-CN": {
+            "subtitle": "免费只读A股涨停复盘数据",
+            "description": "连接KK资本免key只读MCP，查询2021年10月以来的A股涨停复盘归档：市场KPI、连板天梯、晋级率、题材生命周期、题材归簇和单票涨停历史。数据仅供研究，不构成投资建议。"
+          }
+        }
+      }
+    }
+  }
 }

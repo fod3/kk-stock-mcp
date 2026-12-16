@@ -3,7 +3,14 @@
   "mcpServers": {
     "kk-stock": {
       "type": "streamable-http",
-      "url": "https://keiicapital.cn/mcp"
+      "url": "https://keiicapital.cn/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
     }
   }
 }
