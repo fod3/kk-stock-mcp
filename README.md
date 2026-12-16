@@ -119,7 +119,7 @@ qwen extensions install fod3/kk-stock-mcp:kk-stock-mcp
 Qoder CLI 1.1.114 实测：`plugins validate` 识别 1 个 MCP server；远程 ZIP 安装返回 enabled。推荐命令：
 
 ```bash
-qodercli plugins install https://github.com/fod3/kk-stock-mcp/releases/download/v0.2.0/kk-stock-mcp-qoder-plugin-0.2.0.zip
+qodercli plugins install https://github.com/fod3/kk-stock-mcp/releases/download/v0.2.0/kk-stock-mcp-qoder-plugin-0.2.0-r2.zip
 ```
 
 也可以通过 GitHub marketplace 安装：`qodercli plugins marketplace add fod3/kk-stock-mcp && qodercli plugins install kk-stock-mcp@kk-stock-mcp-marketplace`。安装后在交互会话用 `/mcp` 查看连接状态；Qoder 交互运行需要登录 Qoder 账号。
