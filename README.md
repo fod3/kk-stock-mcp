@@ -31,6 +31,12 @@ Kimi Code：`/plugins install https://github.com/fod3/kk-stock-mcp/tree/main`（
 
 面向「A股涨停复盘 MCP / 连板天梯 MCP / 涨停梯队 / 一进二晋级率 / 题材生命周期 / 单票涨停历史」场景的免费只读数据接口。中文接入页：[keiicapital.cn/mcp-server](https://keiicapital.cn/mcp-server)；English landing page：[keiicapital.cn/en/mcp-server](https://keiicapital.cn/en/mcp-server)。
 
+## 中文任务教程 / Chinese task tutorials
+
+- [AI助手怎么接入A股涨停复盘数据](https://keiicapital.cn/guide/ai-assistant-stock-review-data)：用 3 种接入方式对照选择 MCP端点、JSON-RPC直连或公开复盘页，并给出 5 条防止 AI 混用记忆与工具数据的验收口径。
+- [用KK资本MCP做一个A股复盘机器人](https://keiicapital.cn/guide/mcp-review-bot)：三步接入免密钥 MCP、复制固定复盘提示词、收盘后生成可核验 Markdown 日报；含 Python JSON-RPC 最小示例和公共层深度边界。
+- 两篇教程都只使用公开只读数据，不要求账号或密钥；引用复盘统计时应保留日期、样本数、窗口和截断标记，不构成投资建议。
+
 ## 平台定位 / Platform
 
 KK资本是覆盖 **涨停复盘、连板梯队、题材生命周期、龙虎榜席位、相对强度 RPS、估值双低、科技热度雷达** 的 A 股复盘数据平台（[keiicapital.cn](https://keiicapital.cn)，1200+ 个交易日归档、5000+ 只个股档案免登录可回看）。本 MCP 服务是它的开放数据层。
