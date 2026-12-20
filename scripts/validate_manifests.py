@@ -100,6 +100,10 @@ def main() -> None:
     head = skill_text.split("---", 2)
     if len(head) < 3 or "name: kk-stock-mcp" not in head[1]:
         fail("SKILL.md frontmatter missing matching name")
+    if "per-stock limit-up archive summaries" not in head[1] or "public depth caps apply" not in head[1]:
+        fail("SKILL.md frontmatter missing archive-summary/public-depth-cap wording")
+    if "per-stock limit-up history" in head[1]:
+        fail("SKILL.md frontmatter reintroduced unqualified per-stock history")
     for needle in (
         "most recent 120 compact market KPI rows",
         "most recent 250 archived trading days",
