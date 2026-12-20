@@ -59,7 +59,7 @@
     {
       "name": "list_trade_dates",
       "title": "列出有复盘归档的交易日",
-      "description": "列出有复盘归档的 A 股交易日（新的在前）——调用 get_market_overview / get_limit_ladder 之前必须先用它选有效日期：那两个工具对无归档日期会报错，本清单就是「哪些交易日有数据」的权威答案。get_stock_limit_history 和 list_theme_lifecycle 按日期区间工作，不需要它。只读、免鉴权；归档覆盖 2021-10 以来全部交易日。参数：limit=返回日期条数（默认30，上限250）；include_market_series=true时附带这些日期的紧凑市场KPI序列，批量研究不必逐日重复调用get_market_overview。List recent A-share trading dates that have finalized limit-up review archives, newest first — the authoritative answer to which days have data; use it FIRST before date-scoped tools. Parameters: limit number of dates to return (default 30, max 250); include_market_series=true adds compact market KPI rows for bulk historical scans without one get_market_overview request per day. Read-only, no authentication. 数据仅供研究参考，不构成投资建议。数据来源：KK资本（keiicapital.cn）A股涨停复盘工作台；收盘定版数据不改，归档自2021-10起连续1200+个交易日。Source: KK Capital (keiicapital.cn) A-share limit-up review archive, finalized after close.",
+      "description": "列出有复盘归档的 A 股交易日（新的在前）——调用 get_market_overview / get_limit_ladder 之前必须先用它选有效日期：那两个工具对无归档日期会报错，本清单就是「哪些交易日有数据」的权威答案。get_stock_limit_history 和 list_theme_lifecycle 按日期区间工作，不需要它。只读、公开层免鉴权；归档覆盖 2021-10 以来全部交易日。参数：limit=返回日期条数（默认30，上限250）；include_market_series=true时附带这些日期的紧凑市场KPI序列，批量研究不必逐日重复调用get_market_overview。公开层序列先返回最近120行；若响应出现market_series_truncated/depth_note，必须如实说明当前窗口，不得把它说成完整长序列。List recent A-share trading dates that have finalized limit-up review archives, newest first — the authoritative answer to which days have data; use it FIRST before date-scoped tools. Parameters: limit number of dates to return (default 30, max 250); include_market_series=true adds compact market KPI rows for bulk historical scans without one get_market_overview request per day. Read-only; public access needs no authentication. The public compact series is softly capped at the most recent 120 rows, and any market_series_truncated/depth_note fields must be relayed honestly. 数据仅供研究参考，不构成投资建议。数据来源：KK资本（keiicapital.cn）A股涨停复盘工作台；收盘定版数据不改，归档自2021-10起连续1200+个交易日。Source: KK Capital (keiicapital.cn) A-share limit-up review archive, finalized after close.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -81,158 +81,6 @@
         "title": "list_trade_datesArguments"
       },
       "outputSchema": {
-        "type": "object",
-        "properties": {
-          "trade_dates": {
-            "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Archived trading dates in ISO 8601 format, newest first.",
-            "title": "Trade Dates"
-          },
-          "count": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Number of trading dates returned in this response.",
-            "title": "Count"
-          },
-          "archive_days": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Total number of archived trading days available.",
-            "title": "Archive Days"
-          },
-          "coverage_note": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Archive coverage scope and continuity caveat.",
-            "title": "Coverage Note"
-          },
-          "market_series": {
-            "anyOf": [
-              {
-                "items": {
-                  "$ref": "#/$defs/CompactMarketOverviewOutput"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Optional compact market KPI rows aligned with trade_dates when include_market_series is true.",
-            "title": "Market Series"
-          },
-          "market_series_count": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Number of compact market KPI rows returned.",
-            "title": "Market Series Count"
-          },
-          "market_series_note": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Scope and omission notes for the compact market KPI series.",
-            "title": "Market Series Note"
-          },
-          "disclaimer": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Research-use disclaimer; this data is not investment advice.",
-            "title": "Disclaimer"
-          },
-          "source": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Data source and product attribution.",
-            "title": "Source"
-          },
-          "error": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Machine-readable error when the request cannot be served.",
-            "title": "Error"
-          },
-          "hint": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Actionable suggestion for correcting the request or choosing the next call.",
-            "title": "Hint"
-          }
-        },
         "$defs": {
           "CompactMarketOverviewOutput": {
             "description": "Compact daily market KPI row for bulk historical scans; intentionally excludes repeated source/disclaimer text and the full single-day limit-down field.",
@@ -339,7 +187,211 @@
           }
         },
         "description": "Successful responses contain a newest-first list of valid archived trading dates plus archive coverage metadata. Use these dates before calling date-scoped tools; when include_market_series is true, responses may also contain compact market KPI rows for bulk scans. Error responses instead carry machine-readable error and hint fields.",
-        "title": "TradeDatesOutput"
+        "properties": {
+          "trade_dates": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Archived trading dates in ISO 8601 format, newest first.",
+            "title": "Trade Dates"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of trading dates returned in this response.",
+            "title": "Count"
+          },
+          "archive_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Total number of archived trading days available.",
+            "title": "Archive Days"
+          },
+          "coverage_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Archive coverage scope and continuity caveat.",
+            "title": "Coverage Note"
+          },
+          "market_series": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/$defs/CompactMarketOverviewOutput"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional compact market KPI rows aligned with trade_dates when include_market_series is true.",
+            "title": "Market Series"
+          },
+          "market_series_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Number of compact market KPI rows returned.",
+            "title": "Market Series Count"
+          },
+          "market_series_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Scope and omission notes for the compact market KPI series.",
+            "title": "Market Series Note"
+          },
+          "market_series_truncated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "True when the public tier softly caps the compact market series before the requested date window.",
+            "title": "Market Series Truncated"
+          },
+          "access_tier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Access tier applied to this response, such as public; absent when no depth boundary was hit.",
+            "title": "Access Tier"
+          },
+          "depth_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Plain-language note explaining a soft depth boundary and where deeper member data access is available.",
+            "title": "Depth Note"
+          },
+          "member_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "KK Capital member page URL for optional deeper data access when a soft depth boundary was hit.",
+            "title": "Member Url"
+          },
+          "disclaimer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Research-use disclaimer; this data is not investment advice.",
+            "title": "Disclaimer"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Data source and product attribution.",
+            "title": "Source"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Machine-readable error when the request cannot be served.",
+            "title": "Error"
+          },
+          "hint": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Actionable suggestion for correcting the request or choosing the next call.",
+            "title": "Hint"
+          }
+        },
+        "title": "TradeDatesOutput",
+        "type": "object"
       },
       "annotations": {
         "readOnlyHint": true,
@@ -898,7 +950,7 @@
     {
       "name": "get_stock_limit_history",
       "title": "获取单票2021-10以来涨停档案",
-      "description": "按 6 位代码获取一只 A 股的涨停档案（market-data）：明细只含收盘涨停事件（不含炸板/跌停），默认返回近120个归档交易日，days最大1500；同时输出2021-10以来总次数、最高连板、首末次日期。回答「这票那些天为什么涨停」「最多连过几板」「投机履历如何」用它——单票涨停档案是本服务最深的数据面，公开 MCP 来源里没有第二家。市场级每日 KPI 用 get_market_overview，题材归属用 list_theme_lifecycle。行为：只读免鉴权；档案由定版日归档批处理重建，完整性以输出 archive_asof 字段为准；代码错误或不存在返回 error 对象而不是异常。参数：code=6位数字字符串（如 '002578'）；days=回溯窗口（按归档交易日计，默认120，最小10，最大1500）。Get ONE A-share stock's limit-up archive by 6-digit code: details default to the latest 120 archived trading days (days min 10, max 1500), while summary fields cover total count, peak streak and first/latest dates since 2021-10. Read-only, no authentication. Taxonomy skill: market-data. 数据仅供研究参考，不构成投资建议。数据来源：KK资本（keiicapital.cn）A股涨停复盘工作台；收盘定版数据不改，归档自2021-10起连续1200+个交易日。Source: KK Capital (keiicapital.cn) A-share limit-up review archive, finalized after close.",
+      "description": "按 6 位代码获取一只 A 股的涨停档案（market-data）：明细只含收盘涨停事件（不含炸板/跌停），默认返回近120个归档交易日，days最大1500；同时输出2021-10以来总次数、最高连板、首末次日期。回答「这票那些天为什么涨停」「最多连过几板」「投机履历如何」用它——单票涨停档案是本服务最深的数据面，公开 MCP 来源里没有第二家。市场级每日 KPI 用 get_market_overview，题材归属用 list_theme_lifecycle。行为：只读、公开层免鉴权；档案由定版日归档批处理重建，完整性以输出 archive_asof 字段为准；公开层逐次明细先返回最近250个归档交易日，更深窗口可由会员数据层Bearer密钥解锁；若响应出现detail_truncated/depth_note，必须如实说明当前明细窗口和member_url，不得把它说成完整全史明细。代码错误或不存在返回 error 对象而不是异常。参数：code=6位数字字符串（如 '002578'）；days=回溯窗口（按归档交易日计，默认120，最小10，最大1500）。Get ONE A-share stock's limit-up archive by 6-digit code: details default to the latest 120 archived trading days (days min 10, max 1500), while summary fields cover total count, peak streak and first/latest dates since 2021-10. Read-only; public access needs no authentication. Public event-level details are softly capped at the most recent 250 archived trading days; if detail_truncated/depth_note appear, relay the effective window and member_url honestly instead of calling the details complete full history. Taxonomy skill: market-data. 数据仅供研究参考，不构成投资建议。数据来源：KK资本（keiicapital.cn）A股涨停复盘工作台；收盘定版数据不改，归档自2021-10起连续1200+个交易日。Source: KK Capital (keiicapital.cn) A-share limit-up review archive, finalized after close.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -922,7 +974,64 @@
         "title": "get_stock_limit_historyArguments"
       },
       "outputSchema": {
-        "type": "object",
+        "$defs": {
+          "StockLimitEventOutput": {
+            "description": "One archived limit-up event for a stock.",
+            "properties": {
+              "date": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Trading date in ISO 8601 format.",
+                "title": "Date"
+              },
+              "streak_days": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Consecutive limit-up count for that event day.",
+                "title": "Streak Days"
+              },
+              "status": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Archived event status, such as limit_up or broken_limit.",
+                "title": "Status"
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Archived limit-up reason text for that event.",
+                "title": "Reason"
+              }
+            },
+            "title": "StockLimitEventOutput",
+            "type": "object"
+          }
+        },
+        "description": "Successful responses contain one stock's archived limit-up events inside the effective trading-day window plus all-time coverage statistics since October 2021, archive freshness, peak streak and recognizability inputs. Public keyless access may softly cap event-level detail at a recent window while preserving all-time summary statistics; window counts and all-time totals are distinct fields. Error responses carry error and hint fields.",
         "properties": {
           "code": {
             "anyOf": [
@@ -947,8 +1056,21 @@
               }
             ],
             "default": null,
-            "description": "Requested lookback window length in archived trading days.",
+            "description": "Effective lookback window length in archived trading days after any public-tier soft cap.",
             "title": "Window Days"
+          },
+          "requested_window_days": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Originally requested lookback window length in archived trading days.",
+            "title": "Requested Window Days"
           },
           "window_meaning": {
             "anyOf": [
@@ -976,7 +1098,7 @@
               }
             ],
             "default": null,
-            "description": "Limit-up events inside the selected window, newest first.",
+            "description": "Limit-up events inside the effective window, in ascending date order.",
             "title": "Limit Events"
           },
           "event_count": {
@@ -1187,6 +1309,58 @@
             "description": "Caveat explaining event inclusion or exclusion semantics.",
             "title": "Events Note"
           },
+          "detail_truncated": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "True when public keyless access softly caps event-level detail before the requested window.",
+            "title": "Detail Truncated"
+          },
+          "access_tier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Access tier applied to this response, such as public; absent when no depth boundary was hit.",
+            "title": "Access Tier"
+          },
+          "depth_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Plain-language note explaining a soft depth boundary and where deeper member data access is available.",
+            "title": "Depth Note"
+          },
+          "member_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "KK Capital member page URL for optional deeper data access when a soft depth boundary was hit.",
+            "title": "Member Url"
+          },
           "disclaimer": {
             "anyOf": [
               {
@@ -1240,65 +1414,8 @@
             "title": "Hint"
           }
         },
-        "$defs": {
-          "StockLimitEventOutput": {
-            "description": "One archived limit-up event for a stock.",
-            "properties": {
-              "date": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "Trading date in ISO 8601 format.",
-                "title": "Date"
-              },
-              "streak_days": {
-                "anyOf": [
-                  {
-                    "type": "integer"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "Consecutive limit-up count for that event day.",
-                "title": "Streak Days"
-              },
-              "status": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "Archived event status, such as limit_up or broken_limit.",
-                "title": "Status"
-              },
-              "reason": {
-                "anyOf": [
-                  {
-                    "type": "string"
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "Archived limit-up reason text for that event.",
-                "title": "Reason"
-              }
-            },
-            "title": "StockLimitEventOutput",
-            "type": "object"
-          }
-        },
-        "description": "Successful responses contain one stock's archived limit-up events inside the requested trading-day window plus all-time coverage statistics since October 2021, archive freshness, peak streak and recognizability inputs. Window counts and all-time totals are distinct fields; error responses carry error and hint fields.",
-        "title": "StockLimitHistoryOutput"
+        "title": "StockLimitHistoryOutput",
+        "type": "object"
       },
       "annotations": {
         "readOnlyHint": true,

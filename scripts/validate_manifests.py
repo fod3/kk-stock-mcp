@@ -62,6 +62,20 @@ def main() -> None:
         fail("LobeHub manifest must expose exactly 7 tools")
     if len(docs["lhm.plugin.json"].get("prompts", [])) != 4:
         fail("LobeHub manifest must expose exactly 4 prompts")
+    lhm_tools = {tool.get("name"): tool for tool in docs["lhm.plugin.json"].get("tools", [])}
+    list_dates_props = lhm_tools.get("list_trade_dates", {}).get("outputSchema", {}).get("properties", {})
+    for key in ("market_series_truncated", "access_tier", "depth_note", "member_url"):
+        if key not in list_dates_props:
+            fail(f"LobeHub list_trade_dates outputSchema missing public-depth field {key}")
+    if "最近120行" not in lhm_tools.get("list_trade_dates", {}).get("description", ""):
+        fail("LobeHub list_trade_dates description missing public 120-row boundary")
+    stock_props = lhm_tools.get("get_stock_limit_history", {}).get("outputSchema", {}).get("properties", {})
+    for key in ("detail_truncated", "requested_window_days", "access_tier", "depth_note", "member_url"):
+        if key not in stock_props:
+            fail(f"LobeHub get_stock_limit_history outputSchema missing public-depth field {key}")
+    stock_desc = lhm_tools.get("get_stock_limit_history", {}).get("description", "")
+    if "最近250个归档交易日" not in stock_desc or "member_url" not in stock_desc:
+        fail("LobeHub get_stock_limit_history description missing public 250-day/member_url disclosure")
     skill = ROOT / "skills" / "kk-stock-mcp" / "SKILL.md"
     if not skill.exists():
         fail("missing skills/kk-stock-mcp/SKILL.md")
