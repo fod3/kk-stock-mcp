@@ -2,7 +2,7 @@
   "name": "kk-stock-mcp",
   "version": "0.2.0",
   "displayName": "KK Capital A-share Review",
-  "description": "免费、免key、只读的A股涨停复盘数据插件：市场KPI、连板梯队、晋级率、题材生命周期、题材簇和单票涨停履历。Free read-only China A-share limit-up review data for agents. Historical research data only; not investment advice.",
+  "description": "免费、免key、只读的A股涨停复盘数据插件：市场KPI、连板梯队、晋级率、题材生命周期、题材簇和单票涨停档案总貌；公共层序列/逐次明细有120/250边界。Free read-only China A-share limit-up review data for agents. Historical research data only; not investment advice.",
   "author": {
     "name": "KK Capital",
     "url": "https://keiicapital.cn"

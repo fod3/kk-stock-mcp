@@ -6,7 +6,7 @@
 https://keiicapital.cn/mcp
 ```
 
-服务免费、只读、免密钥。覆盖 A股涨停复盘、连板天梯、涨停梯队、一进二晋级率、题材归簇、题材生命周期、单票涨停历史；归档自 2021 年 10 月。数据仅供研究参考，不构成投资建议。
+服务免费、只读、免密钥。覆盖 A股涨停复盘、连板天梯、涨停梯队、一进二晋级率、题材归簇、题材生命周期、单票涨停档案总貌；归档自 2021 年 10 月。公共层批量市场KPI序列先返最近120行、单票逐次明细先返最近250个归档交易日。数据仅供研究参考，不构成投资建议。
 
 ## 使用
 
@@ -35,5 +35,5 @@ https://keiicapital.cn/mcp
 
 ## 文档
 
-中文接入页：https://keiicapital.cn/mcp-server  
+中文接入页：https://keiicapital.cn/mcp-server<br>
 源代码：https://github.com/fod3/kk-stock-mcp

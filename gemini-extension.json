@@ -1,7 +1,7 @@
 {
   "name": "kk-stock-mcp",
   "version": "0.2.0",
-  "description": "Free read-only China A-share limit-up review data: market KPI, ladders, promotion rates, theme lifecycle and per-stock history.",
+  "description": "Free read-only China A-share limit-up review data: market KPI, ladders, promotion rates, theme lifecycle and per-stock archive summaries; public depth caps apply.",
   "mcpServers": {
     "kk-stock": {
       "httpUrl": "https://keiicapital.cn/mcp",

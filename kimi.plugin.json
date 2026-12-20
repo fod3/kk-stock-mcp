@@ -24,7 +24,7 @@
   "interface": {
     "displayName": "KK Capital A-share Review",
     "shortDescription": "A-share review data",
-    "longDescription": "Free read-only access to KK Capital's China A-share limit-up review archive since October 2021: valid trading dates, market KPI, consecutive-board ladders, promotion-rate baselines, theme lifecycle and per-stock limit-up history. Historical research data only; not investment advice.",
+    "longDescription": "Free read-only access to KK Capital's China A-share limit-up review archive since October 2021: valid trading dates, market KPI, consecutive-board ladders, promotion-rate baselines, theme lifecycle and per-stock archive summaries. Public compact series and event-level detail are softly capped. Historical research data only; not investment advice.",
     "developerName": "KK Capital",
     "websiteURL": "https://keiicapital.cn/en/mcp-server",
     "tryPrompts": [
@@ -36,7 +36,7 @@
     "mcpOverrides": {
       "kk-stock": {
         "displayName": "KK Capital market data",
-        "description": "Free read-only A-share limit-up review archive."
+        "description": "Free read-only A-share limit-up review archive; public depth caps apply."
       }
     },
     "skillOverrides": {

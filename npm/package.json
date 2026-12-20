@@ -1,7 +1,7 @@
 {
   "name": "kk-stock-mcp",
   "version": "0.2.0",
-  "description": "A股涨停复盘 MCP stdio bridge：连板天梯、涨停梯队、晋级率、题材生命周期、单票涨停历史。Free read-only bridge to KK Capital A-share limit-up review MCP.",
+  "description": "A股涨停复盘 MCP stdio bridge：连板天梯、涨停梯队、晋级率、题材生命周期、单票涨停档案总貌；公共层有深度边界。Free read-only bridge to KK Capital A-share limit-up review MCP.",
   "type": "module",
   "bin": {
     "kk-stock-mcp": "./bin/kk-stock-mcp.js"

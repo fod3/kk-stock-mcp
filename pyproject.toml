@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "kk-stock-mcp"
 version = "0.2.0"
-description = "A股涨停复盘MCP：连板天梯/涨停梯队/晋级率/题材生命周期/单票涨停历史；free read-only streamable-http."
+description = "A股涨停复盘MCP：连板天梯/涨停梯队/晋级率/题材生命周期/单票涨停档案总貌；公共层有深度边界；free read-only streamable-http."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"

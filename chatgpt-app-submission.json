@@ -4,7 +4,7 @@
   "app_info": {
     "display_name": "KK Capital A-share Review",
     "subtitle": "Free read-only A-share data",
-    "description": "KK Capital connects ChatGPT to a free keyless MCP server for China A-share limit-up review facts since October 2021: market KPI, consecutive-board ladders, promotion rates with sample counts, theme lifecycle, theme clusters, and per-stock history. Historical research data only; not investment advice.",
+    "description": "KK Capital connects ChatGPT to a free keyless MCP server for China A-share limit-up review facts since October 2021: market KPI, consecutive-board ladders, promotion rates with sample counts, theme lifecycle, theme clusters, and per-stock archive summaries. Public compact series and event-level detail are softly capped. Historical research data only; not investment advice.",
     "category": "FINANCE"
   },
   "tools": {

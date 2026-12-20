@@ -3,7 +3,7 @@
   "authorUrl": "https://github.com/fod3",
   "category": "stocks-finance",
   "cloudEndpoint": "https://keiicapital.cn/mcp",
-  "description": "Free read-only MCP access to KK Capital's China A-share limit-up review data: market KPI, consecutive-board ladders, promotion rates, theme lifecycle, theme clusters and per-stock limit-up history.",
+  "description": "Free read-only MCP access to KK Capital's China A-share limit-up review data: market KPI, consecutive-board ladders, promotion rates, theme lifecycle, theme clusters and per-stock archive summaries; public depth caps apply.",
   "homepage": "https://keiicapital.cn/mcp-server",
   "icon": "https://keiicapital.cn/apple-touch-icon.png",
   "identifier": "fod3-kk-stock-mcp",
@@ -2503,8 +2503,8 @@
     {
       "locale": "zh-CN",
       "name": "KK资本A股涨停复盘",
-      "description": "免费、免key、只读的A股涨停复盘数据：市场KPI、连板梯队、晋级率、题材生命周期、题材簇和单票涨停履历。历史研究数据，不构成投资建议。",
-      "summary": "免费免key的A股涨停复盘历史研究数据。",
+      "description": "免费、免key、只读的A股涨停复盘数据：市场KPI、连板梯队、晋级率、题材生命周期、题材簇和单票涨停档案总貌；公共层序列/逐次明细有120/250边界。历史研究数据，不构成投资建议。",
+      "summary": "免费免key的A股涨停复盘档案研究数据；公共层有深度边界。",
       "tags": [
         "A股",
         "涨停复盘",

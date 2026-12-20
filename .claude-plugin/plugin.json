@@ -1,7 +1,7 @@
 {
   "name": "kk-stock-mcp",
   "version": "0.2.0",
-  "description": "Free read-only China A-share limit-up review data for agents: market KPI, consecutive-board ladders, promotion rates, theme lifecycle, clusters and per-stock history.",
+  "description": "Free read-only China A-share limit-up review data for agents: market KPI, consecutive-board ladders, promotion rates, theme lifecycle, clusters and per-stock archive summaries; public depth caps apply.",
   "author": {
     "name": "KK Capital",
     "url": "https://keiicapital.cn"

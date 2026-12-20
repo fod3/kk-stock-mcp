@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "kk-stock-mcp",
   "version": "0.2.0",
-  "description": "Free read-only China A-share market-data MCP for agents: market KPI, consecutive-board ladders, promotion rates, theme lifecycle, clusters and per-stock history.",
+  "description": "Free read-only China A-share market-data MCP for agents: market KPI, consecutive-board ladders, promotion rates, theme lifecycle, clusters and per-stock archive summaries; public depth caps apply.",
   "author": {
     "name": "KK Capital",
     "url": "https://keiicapital.cn"
@@ -23,7 +23,7 @@
       "interface": {
         "displayName": "KK Capital A-share Review",
         "shortDescription": "Free read-only A-share data",
-        "longDescription": "Connects agents to KK Capital's free keyless MCP server for China A-share limit-up review facts since October 2021: market KPI, consecutive-board ladders, promotion rates with sample counts, theme lifecycle, theme clusters, and per-stock history. Historical research data only; not investment advice.",
+        "longDescription": "Connects agents to KK Capital's free keyless MCP server for China A-share limit-up review facts since October 2021: market KPI, consecutive-board ladders, promotion rates with sample counts, theme lifecycle, theme clusters, and per-stock archive summaries. Public compact series and event-level detail are softly capped. Historical research data only; not investment advice.",
         "developerName": "KK Capital",
         "category": "Finance",
         "capabilities": [
@@ -107,7 +107,7 @@
         "translations": {
           "zh-CN": {
             "subtitle": "免费只读A股涨停复盘数据",
-            "description": "连接KK资本免key只读MCP，查询2021年10月以来的A股涨停复盘归档：市场KPI、连板天梯、晋级率、题材生命周期、题材归簇和单票涨停历史。数据仅供研究，不构成投资建议。"
+            "description": "连接KK资本免key只读MCP，查询2021年10月以来的A股涨停复盘归档：市场KPI、连板天梯、晋级率、题材生命周期、题材归簇和单票涨停档案总貌；公共层序列/逐次明细有120/250边界。数据仅供研究，不构成投资建议。"
           }
         }
       }

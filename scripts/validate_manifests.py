@@ -20,6 +20,8 @@ REQUIRED_JSON = [
     "kimi.plugin.json",
     ".qoder-plugin/plugin.json",
     "lhm.plugin.json",
+    "chatgpt-app-submission.json",
+    "npm/package.json",
 ]
 
 
@@ -87,6 +89,41 @@ def main() -> None:
     stock_desc = lhm_tools.get("get_stock_limit_history", {}).get("description", "")
     if "最近250个归档交易日" not in stock_desc or "member_url" not in stock_desc:
         fail("LobeHub get_stock_limit_history description missing public 250-day/member_url disclosure")
+    metadata_texts = [
+        ("plugin.json description", docs["plugin.json"].get("description", "")),
+        ("plugin.json OpenAI longDescription", docs["plugin.json"]["extensions"]["com.openai"]["interface"].get("longDescription", "")),
+        ("plugin.json zh-CN description", docs["plugin.json"]["extensions"]["com.openai"]["publication"]["translations"]["zh-CN"].get("description", "")),
+        ("chatgpt app description", docs["chatgpt-app-submission.json"]["app_info"].get("description", "")),
+        ("Claude plugin description", docs[".claude-plugin/plugin.json"].get("description", "")),
+        ("Claude marketplace description", docs[".claude-plugin/marketplace.json"]["plugins"][0].get("description", "")),
+        ("Cursor plugin description", docs[".cursor-plugin/plugin.json"].get("description", "")),
+        ("Cursor marketplace description", docs[".cursor-plugin/marketplace.json"]["plugins"][0].get("description", "")),
+        ("Codex plugin description", docs[".codex-plugin/plugin.json"].get("description", "")),
+        ("Codex longDescription", docs[".codex-plugin/plugin.json"]["interface"].get("longDescription", "")),
+        ("Gemini extension description", docs["gemini-extension.json"].get("description", "")),
+        ("Kimi longDescription", docs["kimi.plugin.json"]["interface"].get("longDescription", "")),
+        ("LobeHub description", docs["lhm.plugin.json"].get("description", "")),
+        ("LobeHub zh description", docs["lhm.plugin.json"]["localizations"][0].get("description", "")),
+        ("LobeHub zh summary", docs["lhm.plugin.json"]["localizations"][0].get("summary", "")),
+        ("Qoder description", docs[".qoder-plugin/plugin.json"].get("description", "")),
+        ("npm package description", docs["npm/package.json"].get("description", "")),
+    ]
+    for label, text in metadata_texts:
+        if "per-stock limit-up history" in text or "per-stock history" in text or "单票涨停历史" in text:
+            fail(f"{label} reintroduced unqualified per-stock history")
+        has_archive_summary = "archive summaries" in text or "档案总貌" in text or "复盘档案" in text or "limit-up review archive" in text
+        has_boundary = "public depth caps" in text or "softly capped" in text or "120/250" in text or "深度边界" in text
+        if not has_archive_summary or not has_boundary:
+            fail(f"{label} missing archive-summary or public-depth-boundary wording")
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    npm_readme = (ROOT / "npm" / "README.md").read_text(encoding="utf-8")
+    docs_index = (ROOT / "docs" / "index.md").read_text(encoding="utf-8")
+    if "单票涨停历史" in pyproject or "深度边界" not in pyproject:
+        fail("pyproject description missing public-depth boundary")
+    if "单票涨停历史" in npm_readme or "最近120行" not in npm_readme or "最近250个归档交易日" not in npm_readme:
+        fail("npm README missing public-depth boundary")
+    if "per-stock limit-up history" in docs_index or "public depth caps" not in docs_index:
+        fail("docs/index missing archive-summary/public-depth-cap wording")
     skill = ROOT / "skills" / "kk-stock-mcp" / "SKILL.md"
     if not skill.exists():
         fail("missing skills/kk-stock-mcp/SKILL.md")

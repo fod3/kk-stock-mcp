@@ -37,7 +37,7 @@ Seven read-only tools cover:
 4. promotion rates with sample counts
 5. theme lifecycle stages
 6. theme clusters
-7. per-stock limit-up history since October 2021
+7. per-stock limit-up archive summaries since October 2021, with public depth caps on compact series and event-level detail
 
 ## Machine discovery
 
