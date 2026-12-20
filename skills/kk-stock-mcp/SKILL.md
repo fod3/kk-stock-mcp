@@ -23,7 +23,7 @@ If the client does not already have KK Capital configured, use the hosted stream
 }
 ```
 
-No signup, API key, or authentication is required. The endpoint is read-only.
+No signup, API key, or authentication is required for the public layer. The endpoint is read-only. Public-layer depth is capped at the most recent 120 compact market KPI rows and event-level stock detail for the most recent 250 archived trading days. Members may optionally use a Bearer data key to extend those windows to 250 rows and 1500 archived trading days, but never require users to provide one for ordinary public-layer queries.
 
 ## Tool map
 
@@ -33,7 +33,7 @@ No signup, API key, or authentication is required. The endpoint is read-only.
 - `get_promotion_rate`: historical promotion-rate statistics from N board to N+1 board, with sample size and baseline.
 - `get_theme_clusters`: one day's limit-up stocks grouped into primary theme clusters.
 - `list_theme_lifecycle`: active themes with lifecycle stage, member counts, peaks, and leaders.
-- `get_stock_limit_history`: one stock's limit-up archive since 2021-10, including events, streaks, and reasons.
+- `get_stock_limit_history`: one stock's limit-up archive, with all-time summary since 2021-10 plus event details inside the effective returned window.
 
 ## Non-negotiable data discipline
 
@@ -42,7 +42,8 @@ No signup, API key, or authentication is required. The endpoint is read-only.
 3. Preserve the exact trade date, lookback window, board level, sample size, and timezone when reporting statistics.
 4. If the user asks about today before the archive is finalized, say that only finalized data is available and use the latest archived day instead of guessing.
 5. If a tool returns an error object or hint, choose a valid archived date; do not fill gaps with inference.
-6. Do not recommend buying, selling, position sizing, or price targets. For trading-advice requests, provide only factual data and state: 数据仅供研究参考，不构成投资建议。
+6. If a response contains `detail_truncated`, `market_series_truncated`, `depth_note`, `requested_window_days`, or `member_url`, disclose the effective window and those fields honestly. Never describe a softly truncated detail window as complete event-level history since 2021-10.
+7. Do not recommend buying, selling, position sizing, or price targets. For trading-advice requests, provide only factual data and state: 数据仅供研究参考，不构成投资建议。
 
 ## Workflow A — daily limit-up review brief
 
@@ -98,11 +99,12 @@ Use this when the user asks which theme is strongest, whether a theme is rising/
 
 Use this when the user asks about a stock's 涨停基因, prior limit-ups, streak history, or whether it is a repeat leader.
 
-1. Call `get_stock_limit_history` with the exact six-digit code.
+1. Call `get_stock_limit_history` with the exact six-digit code and first compare `requested_window_days` with `window_days`.
 2. Separate individual limit-up events from consecutive-board streaks.
 3. Report the date, board height when available, and stated limit-up reason; do not invent a reason missing from the data.
-4. If the user asks why it moved today, use the archived reason as the factual answer and label any broader interpretation as inference.
-5. Put the stock back into market context only when needed: same-day ladder via `get_limit_ladder`, same-day theme structure via `get_theme_clusters`.
+4. If `detail_truncated` is present, say exactly which detail window was returned and preserve `member_url` as the deeper-data path instead of implying the events are complete.
+5. If the user asks why it moved today, use the archived reason as the factual answer and label any broader interpretation as inference.
+6. Put the stock back into market context only when needed: same-day ladder via `get_limit_ladder`, same-day theme structure via `get_theme_clusters`.
 
 ## Interpretation guardrails
 
