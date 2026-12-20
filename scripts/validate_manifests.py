@@ -65,9 +65,28 @@ def main() -> None:
     skill = ROOT / "skills" / "kk-stock-mcp" / "SKILL.md"
     if not skill.exists():
         fail("missing skills/kk-stock-mcp/SKILL.md")
-    head = skill.read_text(encoding="utf-8").split("---", 2)
+    root_skill = ROOT / "SKILL.md"
+    if not root_skill.exists():
+        fail("missing root SKILL.md")
+    skill_text = skill.read_text(encoding="utf-8")
+    root_skill_text = root_skill.read_text(encoding="utf-8")
+    if skill_text != root_skill_text:
+        fail("root SKILL.md and skills/kk-stock-mcp/SKILL.md drifted")
+    head = skill_text.split("---", 2)
     if len(head) < 3 or "name: kk-stock-mcp" not in head[1]:
         fail("SKILL.md frontmatter missing matching name")
+    for needle in (
+        "most recent 120 compact market KPI rows",
+        "most recent 250 archived trading days",
+        "250 rows and 1500 archived trading days",
+        "include_market_series=true",
+        "detail_truncated",
+        "market_series_truncated",
+        "depth_note",
+        "member_url",
+    ):
+        if needle not in skill_text:
+            fail(f"SKILL.md missing depth/disclosure phrase: {needle}")
     print(f"validated {len(REQUIRED_JSON)} JSON manifests plus SKILL.md")
 
 
