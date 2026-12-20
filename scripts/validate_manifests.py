@@ -41,6 +41,17 @@ def main() -> None:
 
     if docs["server.json"].get("name") != "io.github.fod3/kk-stock-mcp":
         fail("server.json name drifted")
+    server_description = docs["server.json"].get("description", "")
+    if len(server_description) > 100:
+        fail("server.json description exceeds Registry 100-character limit")
+    if "public depth caps" not in server_description:
+        fail("server.json description missing public depth caps disclosure")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for needle in ("最近120行", "最近250个归档交易日", "most recent 120 rows", "most recent 250 archived trading days", "detail_truncated", "market_series_truncated"):
+        if needle not in readme:
+            fail(f"README missing public-depth disclosure phrase: {needle}")
+    if "Full limit-up history of one stock since 2021-10" in readme or "单票全史涨停档案" in readme:
+        fail("README reintroduced unqualified full-history wording")
     if docs["plugin.json"].get("$schema") != "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json":
         fail("plugin.json must use Agent Plugins 1.1.0 so MCP server extensions remain valid")
     if docs["mcp.json"].get("$schema") != "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json":

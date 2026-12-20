@@ -6,8 +6,8 @@
 [![Manufact MCP quality score](https://manufact.com/api/og/checklist/badge?slug=kk-capital)](https://manufact.com/leaderboard/kk-capital)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-fod3-kk-stock-mcp-fe1ffffa/badge.svg)](https://www.tensorblock.co/mcp/servers/github-fod3-kk-stock-mcp-fe1ffffa)
 
-**KK资本（keiicapital.cn）A股涨停复盘数据的开放 MCP 数据层——免费、只读、免密钥。**
-**Free read-only MCP access to KK Capital's China A-share limit-up review data — no signup, no key.**
+**KK资本（keiicapital.cn）A股涨停复盘数据的开放 MCP 公共数据层——免费、只读、免密钥；批量市场KPI序列公共层先返最近120行，单票逐次明细公共层先返最近250个归档交易日。**
+**Free read-only public-layer MCP access to KK Capital's China A-share limit-up review data — no signup, no key; compact market KPI series are capped at the most recent 120 rows and stock event-level detail at the most recent 250 archived trading days.**
 
 托管 streamable-http 端点（免安装直连）: `https://keiicapital.cn/mcp`
 
@@ -54,11 +54,11 @@ KK Capital is an A-share review platform covering limit-up review, ladders, them
 | `get_limit_ladder` | 连板天梯：按板位分层（2板+），含涨停原因 | Consecutive limit-up stocks grouped by board height with reasons |
 | `get_promotion_rate` | N板次日晋级 N+1 的历史比例，含样本数与全史基线 | Historical N-board to N+1 promotion-rate statistics with sample sizes |
 | `get_theme_clusters` | 单日涨停股题材归簇梯队 | Theme clusters of one day's limit-up stocks |
-| `get_stock_limit_history` | **单票全史涨停档案**（2021-10 以来每次涨停/连板与原因） | **Full limit-up history of one stock since 2021-10** |
+| `get_stock_limit_history` | **单票涨停档案**（2021-10以来总貌；公共层逐次明细先返最近250个归档交易日） | **Limit-up archive for one stock** — all-time summary since 2021-10; public event-level detail capped to the most recent 250 archived trading days |
 | `list_theme_lifecycle` | 题材生命周期：前置混沌/试爆/确认/主升/见顶/退潮/真空交接+龙头 | Market themes with lifecycle stage, counts, leaders |
 
-覆盖：2021年10月以来全部交易日，收盘后定版（通常北京时间19:00前后）。
-Coverage: every trading day since **2021-10**, finalized after market close.
+覆盖：2021年10日以来全部交易日的归档总貌，收盘后定版（通常北京时间19:00前后）；公共层免密钥，但批量/逐次明细有上述120/250软边界，响应中的 `detail_truncated`、`market_series_truncated`、`depth_note`、`member_url` 必须如实转述。
+Coverage: archive-level coverage starts in **2021-10** and is finalized after market close; keyless public access is real, but bulk/detail depth is softly capped as above, and `detail_truncated`, `market_series_truncated`, `depth_note`, `member_url` fields must be relayed honestly.
 
 ## 接入 / Quickstart
 

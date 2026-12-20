@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.fod3/kk-stock-mcp",
   "title": "KK资本 A股涨停复盘",
-  "description": "A-share limit-up review facts: ladder, promotion rates, themes, stock history since 2021-10",
+  "description": "A-share limit-up facts: ladders, rates, themes, stock archives since 2021-10; public depth caps",
   "version": "0.2.0",
   "websiteUrl": "https://keiicapital.cn",
   "repository": {
