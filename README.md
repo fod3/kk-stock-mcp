@@ -35,6 +35,7 @@ Kimi Code：`/plugins install https://github.com/fod3/kk-stock-mcp/tree/main`（
 
 - [AI助手怎么接入A股涨停复盘数据](https://keiicapital.cn/guide/ai-assistant-stock-review-data)：用 3 种接入方式对照选择 MCP端点、JSON-RPC直连或公开复盘页，并给出 5 条防止 AI 混用记忆与工具数据的验收口径。
 - [用KK资本MCP做一个A股复盘机器人](https://keiicapital.cn/guide/mcp-review-bot)：三步接入免密钥 MCP、复制固定复盘提示词、收盘后生成可核验 Markdown 日报；含 Python JSON-RPC 最小示例和公共层深度边界。
+- 可运行示例：[`examples/daily_review_bot.py`](examples/daily_review_bot.py) 只用 Python 标准库直连托管端点，生成带市场KPI、连板梯队、题材分组、一进二基线、生命周期和截断披露的 Markdown 日报；默认不覆盖同日文件，`--force` 才重写。
 - 两篇教程都只使用公开只读数据，不要求账号或密钥；引用复盘统计时应保留日期、样本数、窗口和截断标记，不构成投资建议。
 
 ## 平台定位 / Platform
