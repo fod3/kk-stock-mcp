@@ -22,6 +22,7 @@ REQUIRED_JSON = [
     "lhm.plugin.json",
     "chatgpt-app-submission.json",
     "npm/package.json",
+    "codemeta.json",
 ]
 
 
@@ -153,7 +154,44 @@ def main() -> None:
     ):
         if needle not in skill_text:
             fail(f"SKILL.md missing depth/disclosure phrase: {needle}")
-    print(f"validated {len(REQUIRED_JSON)} JSON manifests plus SKILL.md")
+    codemeta = docs["codemeta.json"]
+    if codemeta.get("@type") != "SoftwareSourceCode" or codemeta.get("name") != "kk-stock-mcp":
+        fail("codemeta.json type/name drifted")
+    if codemeta.get("version") != docs["server.json"].get("version"):
+        fail("codemeta.json version drifted")
+    if codemeta.get("license") != "https://spdx.org/licenses/MIT":
+        fail("codemeta.json license drifted")
+    if codemeta.get("codeRepository") != "https://github.com/fod3/kk-stock-mcp":
+        fail("codemeta.json codeRepository drifted")
+    if codemeta.get("identifier") != "https://keiicapital.cn/mcp":
+        fail("codemeta.json hosted endpoint identifier drifted")
+    codemeta_text = json.dumps(codemeta, ensure_ascii=False)
+    for needle in ("archive summaries", "softly capped", "publicDepthBoundary", "does not grant redistribution rights"):
+        if needle not in codemeta_text:
+            fail(f"codemeta.json missing citation/data-boundary phrase: {needle}")
+    citation_path = ROOT / "CITATION.cff"
+    if not citation_path.exists():
+        fail("missing CITATION.cff")
+    citation = citation_path.read_text(encoding="utf-8")
+    for needle in (
+        "cff-version: 1.2.0",
+        "title: \"kk-stock-mcp: KK Capital China A-share Limit-up Review MCP\"",
+        "name: KK Capital",
+        "version: 0.2.0",
+        "license: MIT",
+        "repository-code: https://github.com/fod3/kk-stock-mcp",
+        "url: https://keiicapital.cn/mcp-server",
+        "archive summaries",
+        "does not grant redistribution rights",
+    ):
+        if needle not in citation:
+            fail(f"CITATION.cff missing required phrase: {needle}")
+    if "per-stock limit-up history" in citation or "CC BY" in citation:
+        fail("CITATION.cff reintroduced unqualified history or unintended data-license wording")
+    readme_citation = "CITATION.cff" in readme and "codemeta.json" in readme and "不授予底层行情/归因数据的再分发权" in readme
+    if not readme_citation:
+        fail("README missing machine-citation metadata section")
+    print(f"validated {len(REQUIRED_JSON)} JSON manifests plus SKILL.md/CITATION.cff")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,60 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "kk-stock-mcp",
+  "alternateName": "KK Capital China A-share Limit-up Review MCP",
+  "description": "Free read-only public-layer MCP access to KK Capital's China A-share limit-up review data: market KPI, consecutive-board ladders, promotion rates, theme lifecycle, theme clusters and per-stock limit-up archive summaries; public compact series and event-level detail are softly capped. The MIT license covers repository software/documentation and does not grant redistribution rights in underlying market data.",
+  "version": "0.2.0",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/fod3/kk-stock-mcp",
+  "url": "https://keiicapital.cn/mcp-server",
+  "identifier": "https://keiicapital.cn/mcp",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "any",
+  "isAccessibleForFree": true,
+  "author": {
+    "@type": "Organization",
+    "name": "KK Capital",
+    "url": "https://keiicapital.cn"
+  },
+  "programmingLanguage": "Python",
+  "runtimePlatform": "Python >=3.10",
+  "dateCreated": "2026-12-10",
+  "dateModified": "2026-12-21",
+  "usageInfo": "https://github.com/fod3/kk-stock-mcp#readme",
+  "keywords": [
+    "Model Context Protocol",
+    "MCP",
+    "A-share",
+    "China stock market",
+    "limit-up review",
+    "consecutive-board ladder",
+    "promotion rate",
+    "theme lifecycle",
+    "涨停复盘",
+    "连板天梯",
+    "晋级率",
+    "题材生命周期"
+  ],
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "developers, researchers, AI agents"
+  },
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "hostedMcpEndpoint",
+      "value": "https://keiicapital.cn/mcp"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "publicDepthBoundary",
+      "value": "compact market KPI series: most recent 120 rows; stock event-level detail: most recent 250 archived trading days"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "dataLicenseNote",
+      "value": "Repository MIT license does not grant redistribution rights in underlying market data."
+    }
+  ]
+}

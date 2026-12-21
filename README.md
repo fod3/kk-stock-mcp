@@ -249,6 +249,10 @@ kk-stock-mcp   # 运行 stdio 服务 / runs stdio server
 只发布数据事实，零评论零建议。**数据仅供研究参考，不构成投资建议。**
 Facts only — counts, dates, streaks, zero commentary. **Data for research only, not investment advice.**
 
+## Citation / 引用与归因
+
+仓库已带机器可读引用元数据：[`CITATION.cff`](CITATION.cff)（GitHub 会生成引用入口）与 [`codemeta.json`](codemeta.json)。引用本软件或公共数据接口时，请署名 **KK资本 / KK Capital** 并链接到中文接入页 `https://keiicapital.cn/mcp-server`；若引用具体复盘结果，还应保留交易日、样本窗口和公共层截断标记。MIT 只覆盖本仓库软件与文档，不授予底层行情/归因数据的再分发权。
+
 ## License
 
 MIT

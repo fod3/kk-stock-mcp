@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software or cite the public data interface it documents,
+  please cite it as below.
+title: "kk-stock-mcp: KK Capital China A-share Limit-up Review MCP"
+type: software
+authors:
+  - name: KK Capital
+    website: https://keiicapital.cn
+version: 0.2.0
+license: MIT
+repository-code: https://github.com/fod3/kk-stock-mcp
+url: https://keiicapital.cn/mcp-server
+identifiers:
+  - type: url
+    value: https://keiicapital.cn/mcp
+    description: Hosted streamable-http MCP endpoint
+keywords:
+  - Model Context Protocol
+  - MCP
+  - A-share
+  - China stock market
+  - limit-up review
+  - consecutive-board ladder
+  - promotion rate
+  - theme lifecycle
+  - 涨停复盘
+  - 连板天梯
+  - 晋级率
+  - 题材生命周期
+abstract: >-
+  Free read-only public-layer MCP access to KK Capital's China A-share
+  limit-up review data. The interface exposes market KPI, consecutive-board
+  ladders, promotion rates, theme lifecycle, theme clusters and per-stock
+  limit-up archive summaries. Public compact market series and event-level
+  detail are softly capped. The MIT license applies to this repository's
+  software and documentation; it does not grant redistribution rights in any
+  underlying market data accessed through the service.
